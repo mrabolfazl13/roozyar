@@ -75,31 +75,39 @@ app/src/main/java/ir/roozyaar/app/
 
 جزئیات توکن‌ها، سفرهای کاربر و ماتریس حالت‌ها در [DESIGN.md](DESIGN.md) آمده است.
 
-## اجرا
+## ساخت و انتشار
 
-پیش‌نیازها: JDK 17، Android SDK 36 و Build Tools 36.1.0.
+Build و تست Buildمحور فقط در GitHub Actions اجرا می‌شوند. اجرای محلی Gradle برای ساخت APK/AAB مجاز نیست.
 
-```bash
-# Linux / macOS
-./gradlew :app:assembleDebug
+- **Android CI**: تست واحد، Lint و APK دیباگ — [Workflow](https://github.com/mrabolfazl13/roozyar/actions/workflows/android-ci.yml)
+- **Quality Check**: اعتبارسنجی Wrapper، ممنوعیت Commit شدن Keystore و Lint — [Workflow](https://github.com/mrabolfazl13/roozyar/actions/workflows/quality-check.yml)
+- **Android Release**: APK و AAB — [Workflow](https://github.com/mrabolfazl13/roozyar/actions/workflows/android-release.yml)
 
-# Windows
-.\gradlew.bat :app:assembleDebug
-```
+خروجی‌ها در بخش Artifacts همان اجرا قابل دانلود هستند. برای امضای Release در CI باید این Secretها تنظیم شوند:
 
-فایل خروجی:
+`ROOZYAR_KEYSTORE_BASE64` · `ROOZYAR_KEYSTORE_PASSWORD` · `ROOZYAR_KEY_ALIAS` · `ROOZYAR_KEY_PASSWORD`
 
-```text
-app/build/outputs/apk/debug/app-debug.apk
-```
-
-اگر SDK در مسیر غیرپیش‌فرض است، `sdk.dir` را در `local.properties` تنظیم کنید. این فایل و پوشه‌های `build` در Git نادیده گرفته می‌شوند.
+بدون این Secretها، خروجی Release بدون امضا تولید می‌شود.
 
 ### وضعیت کیفیت
 
-- `:app:assembleDebug` با موفقیت اجرا می‌شود.
-- `:app:lintDebug` بدون خطای مسدودکننده اجرا شده است؛ هشدارهای باقی‌مانده مربوط به نسخه‌های جدید کتابخانه‌ها و پیشنهادهای سبک Kotlin/Compose هستند.
-- بازبینی روی دستگاه واقعی یا شبیه‌ساز در این محیط انجام نشده است، چون پلتفرم‌تولز و شبیه‌ساز نصب نیستند؛ صفحه‌ها از نظر کامپایل، مسیرها و منطق داده بررسی شده‌اند.
+- ۸ آزمون واحد تقویم شمسی در CI سبز است.
+- `lintDebug` بدون خطای مسدودکننده اجرا می‌شود.
+- APK دیباگ، APK ریلیز و AAB در CI تولید می‌شوند.
+- آزمون Instrumentation، آزمون UI و بازبینی روی دستگاه واقعی هنوز انجام نشده است.
+
+## مستندات
+
+- [وضعیت فعلی](CURRENT_STATE.md)
+- [پیگیری کارها](TASK_TRACKER.md)
+- [معماری](ARCHITECTURE.md)
+- [سیستم طراحی](DESIGN_SYSTEM.md)
+- [مشخصات صفحه‌ها](SCREEN_SPECIFICATIONS.md)
+- [اسکیمای دیتابیس](DATABASE_SCHEMA.md)
+- [موتور هوشمند](INTELLIGENCE_ENGINE.md)
+- [گزارش تست](TEST_REPORT.md)
+- [گزارش عملکرد](PERFORMANCE_REPORT.md)
+- [چک‌لیست انتشار](RELEASE_CHECKLIST.md)
 
 ## حریم خصوصی
 
