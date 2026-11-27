@@ -39,10 +39,10 @@ class PersianDateTest {
 
     @Test
     fun `esfand has thirty days in leap year`() {
-        assertTrue(PersianDate.isLeapYear(1403))
-        assertEquals(30, PersianDate.daysInMonth(1403, 12))
-        assertFalse(PersianDate.isLeapYear(1402))
-        assertEquals(29, PersianDate.daysInMonth(1402, 12))
+        assertTrue(PersianDate.isLeapYear(1399))
+        assertEquals(30, PersianDate.daysInMonth(1399, 12))
+        assertFalse(PersianDate.isLeapYear(1400))
+        assertEquals(29, PersianDate.daysInMonth(1400, 12))
     }
 
     @Test
