@@ -462,3 +462,70 @@ fun RoozyaarNoteCard(
         )
     }
 }
+@Composable
+fun RoozyaarSuggestionCard(
+    kicker: String,
+    title: String,
+    message: String,
+    actionLabel: String,
+    onAction: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val palette = RoozyaarTheme.colors
+    RoozyaarCard(
+        modifier = modifier.fillMaxWidth(),
+        color = palette.primaryContainer,
+        borderColor = palette.outlineSoft,
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)
+    ) {
+        Row(verticalAlignment = Alignment.Top) {
+            Box(
+                Modifier
+                    .size(38.dp)
+                    .clip(CircleShape)
+                    .background(palette.primary.copy(alpha = 0.14f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    RoozyaarIcons.Sparkle,
+                    contentDescription = null,
+                    tint = palette.primary,
+                    modifier = Modifier.size(19.dp)
+                )
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    kicker,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = palette.primary,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Spacer(Modifier.height(3.dp))
+                Text(
+                    title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = palette.ink,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Spacer(Modifier.height(5.dp))
+                Text(
+                    message,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.inkSecondary,
+                    lineHeight = 20.sp
+                )
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        RoozyaarButton(
+            text = actionLabel,
+            onClick = onAction,
+            modifier = Modifier.fillMaxWidth(),
+            fullWidth = true,
+            compact = true
+        )
+    }
+}

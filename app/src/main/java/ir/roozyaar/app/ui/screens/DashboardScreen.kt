@@ -46,6 +46,8 @@ import ir.roozyaar.app.data.AppData
 import ir.roozyaar.app.data.AppSettings
 import ir.roozyaar.app.data.PersianDate
 import ir.roozyaar.app.data.Task
+import ir.roozyaar.app.domain.DailyIntelligence
+import ir.roozyaar.app.domain.SuggestionTargetType
 import ir.roozyaar.app.ui.components.EditorialHeader
 import ir.roozyaar.app.ui.components.RoozyaarAvatar
 import ir.roozyaar.app.ui.components.RoozyaarButton
@@ -58,6 +60,7 @@ import ir.roozyaar.app.ui.components.RoozyaarLogoMark
 import ir.roozyaar.app.ui.components.RoozyaarProgressRing
 import ir.roozyaar.app.ui.components.RoozyaarSectionHeader
 import ir.roozyaar.app.ui.components.RoozyaarSparkline
+import ir.roozyaar.app.ui.components.RoozyaarSuggestionCard
 import ir.roozyaar.app.ui.components.RoozyaarTimeline
 import ir.roozyaar.app.ui.components.SoftIcon
 import ir.roozyaar.app.ui.components.TimelineEntry
@@ -105,6 +108,7 @@ fun DashboardScreen(
     val habits = data.habits.filter { !it.archived }
     val doneHabits = habits.count { data.isHabitDone(it.id, today) }
     val activeGoal = data.goals.filter { !it.archived }.minByOrNull { it.targetDate }
+    val suggestion = remember(data, today) { DailyIntelligence.suggestion(data, today) }
     val featuredNote = data.notes.firstOrNull { it.pinned } ?: data.notes.maxByOrNull { it.updatedAt }
     val weekFocus = lastSevenDaysFocus(data)
     val weekTotal = weekFocus.sum()
@@ -213,6 +217,28 @@ fun DashboardScreen(
                         tint = palette.amber,
                         modifier = Modifier.weight(1f)
                     ) { onNavigate(Routes.STATS) }
+                }
+                if (suggestion != null) {
+                    Spacer(Modifier.height(14.dp))
+                    val target = suggestion.target
+                    RoozyaarSuggestionCard(
+                        kicker = suggestion.kicker,
+                        title = suggestion.title,
+                        message = suggestion.message,
+                        actionLabel = suggestion.actionLabel,
+                        onAction = {
+                            onNavigate(
+                                when (target.type) {
+                                    SuggestionTargetType.NEW_TASK -> Routes.task(0)
+                                    SuggestionTargetType.TASK -> Routes.task(target.id ?: 0)
+                                    SuggestionTargetType.HABIT -> Routes.habit(target.id ?: 0)
+                                    SuggestionTargetType.GOAL -> Routes.goal(target.id ?: 0)
+                                    SuggestionTargetType.FOCUS -> Routes.FOCUS
+                                    SuggestionTargetType.TASKS -> Routes.TASKS
+                                }
+                            )
+                        }
+                    )
                 }
             }
         }
