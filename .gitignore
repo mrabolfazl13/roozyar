@@ -19,7 +19,9 @@ captures/
 Thumbs.db
 *.log
 
-# Signing material must never be committed
+# Local release artifacts and signing material
+.release/
+dist/
 *.jks
 *.keystore
 keystore.properties
