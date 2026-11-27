@@ -150,7 +150,7 @@ object PersianDate {
         return d2g(jdn)
     }
 
-    fun isLeapYear(year: Int): Boolean = jalCal(year).leap == 1
+    fun isLeapYear(year: Int): Boolean = jalCal(year).leap == 0
 
     fun daysInMonth(year: Int, month: Int): Int = when {
         month <= 6 -> 31
