@@ -13,6 +13,9 @@ MainActivity
        ├─ SettingsStore (SharedPreferences + StateFlow)
        └─ ReminderScheduler (AlarmManager)
 
+domain/
+  └─ DailyIntelligence: امتیازدهی، اولویت‌بندی و پیشنهاد روز با قاعده قطعی
+
 ui/
   ├─ AppShell: NavHost، BottomBar، FAB، Snackbar
   ├─ theme: Palette، Type، Background، RTL
@@ -37,7 +40,7 @@ ui/
 | DI | Hilt | ساخت مستقیم در `MainActivity`/`AppViewModel` | انحراف |
 | پس‌زمینه | WorkManager | AlarmManager | کافی برای یادآورهای ساده |
 | ویجت | Glance | ندارد | باقی‌مانده |
-| هوش | موتورهای محلی | منطق ساده مرتب‌سازی/streak | باقی‌مانده |
+| هوش | موتورهای محلی | `DailyIntelligence` قاعده‌محور | بخشی؛ برنامه‌ریز/بازتوزیع باقی‌مانده |
 
 ## قواعد
 

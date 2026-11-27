@@ -4,15 +4,22 @@
 
 | Workflow | Run | نتیجه |
 |---|---|---|
-| Android CI | [46075012299](https://github.com/mrabolfazl13/roozyar/actions/runs/46075012299) | ✅ موفق |
-| Quality Check | [46075012271](https://github.com/mrabolfazl13/roozyar/actions/runs/46075012271) | ✅ موفق |
+| Android CI | [46077348733](https://github.com/mrabolfazl13/roozyar/actions/runs/46077348733) | ✅ موفق (Unit + Emulator) |
+| Quality Check | جدیدترین اجرای شاخه master | ✅ موفق |
 | Android Release | [46075039070](https://github.com/mrabolfazl13/roozyar/actions/runs/46075039070) | ✅ موفق (بدون امضا) |
 
 ## آزمون واحد
 
 - ۸ آزمون در `PersianDateTest`: تبدیل نوروز ۱۴۰۳، رفت‌وبرگشت یک سال کامل، روز هفته، سال کبیسه، ارقام فارسی، جداکننده هزارگان و قالب تاریخ.
-- نتیجه: **۸ از ۸ موفق**.
+- ۸ آزمون در `DailyIntelligenceTest`: ترتیب عقب‌افتاده، حذف آینده/انجام‌شده، پیشنهاد شروع، اولویت عقب‌افتاده، حفظ زنجیره، هدف نزدیک، پیشنهاد تمرکز و خلاصه روز.
+- نتیجه: **۱۶ از ۱۶ موفق**.
 - باگ واقعی کشف‌شده: `isLeapYear` مقدار بازگشتی `jalCal` را اشتباه تفسیر می‌کرد و ۱۳۹۹ را کبیسه نمی‌شناخت. اصلاح شد.
+
+## آزمون Instrumentation
+
+- ۶ آزمون روی Emulator API 30 با موفقیت اجرا شد: ۵ آزمون دیتابیس (ماندگاری CRUD کار، Toggle و حذف آبشاری عادت، گام‌های هدف و جدا شدن کار، رفت‌وبرگشت کامل پشتیبان، حفظ داده در فایل نامعتبر) و ۱ آزمون Compose برای نمایش و اکشن کارت پیشنهاد.
+- گزارش: `app/build/reports/androidTests/connected/debug/index.html`
+- زمان اجرای Job: حدود ۲ دقیقه و ۴۶ ثانیه.
 
 ## Lint و Build
 
@@ -23,11 +30,11 @@
 
 ## پوشش‌نداده
 
-- آزمون Instrumentation برای SQLite، مهاجرت، Backup/Restore.
+- آزمون مهاجرت دیتابیس (نسخه ۱ به ۲).
 - آزمون Compose/UI و اسکرین‌شات.
 - آزمون دستگاه واقعی برای اعلان‌ها، Doze و بوت.
 - آزمون عملکرد و Startup.
 
 ## قدم بعدی
 
-افزودن `androidTest` برای CRUD و مهاجرت، سپس `createAndroidComposeRule` برای ثبت کار و مشاهده در داشبورد، و اجرای Emulator API 30 در CI.
+افزودن آزمون مهاجرت دیتابیس، سپس آزمون سفر کامل ثبت کار در داشبورد.

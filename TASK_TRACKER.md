@@ -5,17 +5,19 @@
 
 | شناسه | کار | وضعیت | معیار تکمیل قابل اندازه‌گیری | شواهد |
 |---|---|---|---|---|
-| INF-01 | CI ساخت و تست | DONE | Workflow سبز با Unit Test، Lint و APK | Run 46075012299 |
+| INF-01 | CI ساخت و تست | DONE | Workflow سبز با Unit Test، Lint و APK | Run 46077348733 |
 | INF-02 | Quality Check | DONE | Wrapper validation، ممنوعیت Keystore، Lint | Run 46075012271 |
 | INF-03 | Release APK/AAB | DONE | آپلود APK و AAB در هر اجرا | Run 46075039070 |
 | INF-04 | امضای Release در CI | BLOCKED | `apksigner verify` روی خروجی CI | نیاز به Secretهای کاربر |
 | CAL-01 | آزمون تقویم شمسی | DONE | ۸ آزمون سبز، شامل رفت‌وبرگشت یک سال | `PersianDateTest` |
 | CAL-02 | اصلاح سال کبیسه | DONE | `isLeapYear(1399)=true` و `isLeapYear(1400)=false` | CI سبز |
-| DB-01 | آزمون CRUD دیتابیس | TODO | آزمون Instrumentation برای هفت جدول | — |
+| DB-01 | آزمون CRUD دیتابیس | DONE | آزمون Instrumentation برای هفت جدول | ۵ آزمون سبز، Run 46075757994 |
 | DB-02 | سیاست مهاجرت | TODO | تست ارتقا از نسخه ۱ به ۲ | — |
-| UI-01 | آزمون Compose ثبت کار | TODO | ساخت کار، بازگشت و مشاهده در فهرست | — |
+| UI-01 | آزمون Compose ثبت کار | TODO | ساخت کار، بازگشت و مشاهده در فهرست | آزمون کارت پیشنهاد سبز است |
+| UI-02 | آزمون Compose کارت پیشنهاد | DONE | نمایش دلیل، عنوان و اجرای اکشن | ۱ آزمون سبز روی Emulator |
 | UI-02 | اسکرین‌شات خودکار صفحه‌ها | TODO | آپلود تصاویر ۱۸ صفحه در CI | — |
-| INT-01 | Priority Engine | TODO | حداقل ۱۰ سناریوی آزمون و دلیل قابل نمایش | — |
+| INT-01 | Priority Engine | IN_PROGRESS | حداقل ۱۰ سناریوی آزمون و دلیل قابل نمایش | امتیازدهی و ترتیب پیاده شد؛ ۳ آزمون مرتب‌سازی |
+| INT-06 | پیشنهاد روز و کارت داشبورد | REVIEW | پیشنهاد با دلیل، هدف قابل ناوبری و آزمون واحد | ۸ آزمون موتور، کارت در داشبورد، Run 46076475258 |
 | INT-02 | Daily Planner | TODO | تولید برنامه بدون تداخل زمانی و با محدودیت انرژی | — |
 | INT-03 | Workload Balancer | TODO | توزیع مجدد کارهای عقب‌افتاده با تست مرزی | — |
 | INT-04 | Smart Rescheduler | TODO | پیشنهاد زمان جایگزین با دلیل | — |

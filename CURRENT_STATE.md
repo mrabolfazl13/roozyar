@@ -1,12 +1,12 @@
 # وضعیت فعلی روزیار
 
 آخرین به‌روزرسانی: ۶ آذر ۱۴۰۵ (2026-11-27)
-آخرین Commit: `11e5a60` — `ci: add release and quality workflows`
-آخرین وضعیت GitHub Actions: **سبز** (Android CI، Quality Check و Android Release)
+آخرین Commit کد: `cda2fa7` — `fix: remove invalid Compose test import`
+آخرین وضعیت GitHub Actions: **سبز** (Android CI با Emulator، Quality Check و Android Release) — Run 46077348733
 
 ## فاز فعلی
 
-فاز ۰ (زیرساخت و CI) تکمیل شده است. فازهای ۲ و ۳ (کارها، عادت‌ها، هدف‌ها، یادداشت‌ها، تمرکز) در نسخه ۱.۰.۰ پیاده‌سازی شده‌اند. فاز ۴ (موتور هوشمند زندگی) هنوز پیاده‌سازی نشده و فاز ۵ (چرخه بازگشت روزانه) فقط شامل یادآورها است.
+فاز ۰ (زیرساخت و CI) تکمیل شده است. فازهای ۲ و ۳ (کارها، عادت‌ها، هدف‌ها، یادداشت‌ها، تمرکز) در نسخه ۱.۰.۰ پیاده‌سازی شده‌اند. فاز ۴ فقط در حد یک موتور اولیه پیشنهاد روزانه پیش رفته و موتورهای برنامه‌ریزی/بازتوزیع هنوز وجود ندارند. فاز ۵ (چرخه بازگشت روزانه) فقط شامل یادآورها است.
 
 ## تکمیل‌شده و تأییدشده
 
@@ -17,18 +17,19 @@
 - پشتیبان JSON و بازیابی تراکنشی با گزارش نتیجه.
 - یادآورهای محلی با AlarmManager، احترام به ساعات سکوت و زمان‌بندی مجدد پس از بوت.
 - Workflowهای CI، Quality Check و Release؛ تولید APK دیباگ، APK ریلیز و AAB در GitHub Actions.
-- ۸ آزمون واحد تقویم شمسی؛ تشخیص سال کبیسه در این آزمون‌ها یک باگ واقعی را آشکار و اصلاح کرد.
+- ۱۶ آزمون واحد (تقویم و موتور پیشنهاد) و ۶ آزمون Instrumentation (دیتابیس، پشتیبان و کارت Compose) روی Emulator API 30؛ تشخیص سال کبیسه یک باگ واقعی را آشکار و اصلاح کرد.
+- کارت «پیشنهاد امروز» در داشبورد با موتور قطعی و قابل توضیح: اولویت بر اساس عقب‌افتادگی، اهمیت، موعد و هدف؛ محافظت از زنجیره عادت؛ هشدار هدف نزدیک و پیشنهاد تمرکز.
 
 ## در حال انجام
 
 - تکمیل مستندات مدیریت پروژه و ثبت شکاف‌ها.
-- پایدارسازی آزمون‌ها و افزودن آزمون دیتابیس/UI.
+- افزودن آزمون UI و سفرهای Compose؛ آزمون دیتابیس اکنون در CI اجرا می‌شود.
 
 ## باقی‌مانده (به ترتیب اولویت)
 
-1. **P0 — آزمون‌های ابزاردقیق و UI**: آزمون Room/SQLite، Backup/Restore و سفرهای Compose روی Emulator در CI.
+1. **P0 — آزمون UI**: سفرهای Compose و اسکرین‌شات روی Emulator در CI. آزمون دیتابیس و Backup/Restore انجام شده است.
 2. **P0 — امضای CI**: افزودن چهار Secret امن برای Keystore تا خروجی Release واقعاً امضاشده باشد.
-3. **P1 — موتور هوشمند**: Priority Engine، Daily Planner، Workload Balancer، Smart Rescheduler و توضیح‌پذیری پیشنهادها.
+3. **P1 — تکمیل موتور هوشمند**: Daily Planner، Workload Balancer، Smart Rescheduler و آزمون سناریوهای بیشتر برای Priority Engine.
 4. **P1 — چرخه روزانه**: Daily Briefing، Daily Review، Weekly Review و مود ژورنال.
 5. **P1 — جست‌وجوی سراسری** میان کارها، عادت‌ها، هدف‌ها و یادداشت‌ها.
 6. **P2 — گزارش ماهانه، Life Timeline، ویجت Glance، Habit Garden و Achievement.**
@@ -38,15 +39,21 @@
 
 - معماری فعلی تک‌ماژوله و مستقیم است: `SQLiteOpenHelper`، `SharedPreferences` و `AppViewModel`. از Room، Hilt، WorkManager و Glance استفاده نشده است.
 - `onUpgrade` دیتابیس خالی است؛ تا نسخه ۱ مهاجرتی لازم نبوده، اما هر تغییر اسکیما نیازمند مهاجرت صریح است.
-- آزمون Instrumentation، آزمون Compose و اسکرین‌شات خودکار وجود ندارد.
+- اسکرین‌شات خودکار و آزمون سفر کامل UI وجود ندارد؛ آزمون کارت پیشنهاد و دیتابیس اضافه شده است.
 - Release در CI فقط وقتی امضا می‌شود که Secretها تنظیم شده باشند؛ در غیر این صورت خروجی بدون امضا است.
 - فایل Keystore و APK امضاشده نسخه ۱.۰.۰ در `.release/` محلی است و طبق سیاست، در Git نیست.
 - اعلان‌ها و زمان‌بندی روی دستگاه واقعی به‌صورت خودکار آزمون نشده‌اند.
-- صفحه‌های اصلی به داده واقعی متصل‌اند، اما «پیشنهاد هوشمند» و «مأموریت روز» هنوز وجود ندارند.
+- «پیشنهاد روز» اکنون وجود دارد، اما «مأموریت روز»، Daily Briefing، برنامه‌ریز خودکار و بازتوزیع بار هنوز وجود ندارند.
+- موتور پیشنهاد فعلی قطعی و قاعده‌محور است، نه مدل زبانی؛ این یک انتخاب آگاهانه برای توضیح‌پذیری و آفلاین بودن است.
 
 ## فایل‌های تغییرکرده در این مرحله
 
 - `.github/workflows/android-ci.yml`
+- `app/src/androidTest/java/ir/roozyaar/app/data/RepositoryInstrumentedTest.kt`
+- `app/src/main/java/ir/roozyaar/app/domain/DailyIntelligence.kt`
+- `app/src/test/java/ir/roozyaar/app/domain/DailyIntelligenceTest.kt`
+- `app/src/main/java/ir/roozyaar/app/ui/components/Cards.kt`
+- `app/src/main/java/ir/roozyaar/app/ui/screens/DashboardScreen.kt`
 - `.github/workflows/android-release.yml`
 - `.github/workflows/quality-check.yml`
 - `app/build.gradle.kts`
@@ -55,4 +62,4 @@
 
 ## قدم بعدی دقیق
 
-افزودن یک آزمون Instrumentation برای مهاجرت و CRUD دیتابیس، سپس یک آزمون Compose برای ثبت کار و مشاهده آن در داشبورد، و اجرای آن‌ها روی Emulator API 30 در GitHub Actions. پس از سبز شدن، Secretهای امضا اضافه شوند.
+افزودن آزمون Compose برای سفر ثبت کار، سپس آزمون مهاجرت دیتابیس از نسخه ۱ به ۲. پس از آن، Secretهای امضا اضافه شوند.
