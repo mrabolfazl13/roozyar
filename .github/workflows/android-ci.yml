@@ -38,6 +38,9 @@ jobs:
           yes | "$SDKMANAGER" --licenses > /dev/null || true
           "$SDKMANAGER" --install 'platforms;android-36' 'build-tools;36.1.0' 'platform-tools'
 
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
       - name: Unit tests
         run: ./gradlew --no-daemon testDebugUnitTest
 
