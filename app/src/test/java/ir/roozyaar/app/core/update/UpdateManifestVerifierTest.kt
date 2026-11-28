@@ -7,8 +7,10 @@ import kotlinx.serialization.json.put
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
+import java.security.KeyFactory
 import java.security.KeyPairGenerator
 import java.security.Signature
+import java.security.spec.X509EncodedKeySpec
 import java.util.Base64
 
 class UpdateManifestVerifierTest {
@@ -76,6 +78,32 @@ class UpdateManifestVerifierTest {
     fun rejectsNonBazaarAndroidDownload() {
         val raw = signed(payload(downloadUrl = "https://github.com/example/app.apk"))
         assertThrows(UpdateManifestException::class.java) { verify(raw) }
+    }
+
+    @Test
+    fun acceptsManifestSignedByPublisherTool() {
+        val raw = requireNotNull(javaClass.getResourceAsStream("/update/stable-1.1.0.json"))
+            .bufferedReader(Charsets.UTF_8).use { it.readText() }
+        val publicPem = requireNotNull(javaClass.getResourceAsStream("/update/update_public_key.pem"))
+            .bufferedReader(Charsets.UTF_8).use { it.readText() }
+        val body = publicPem
+            .replace("-----BEGIN PUBLIC KEY-----", "")
+            .replace("-----END PUBLIC KEY-----", "")
+            .replace(Regex("\\s"), "")
+        val publicKey = KeyFactory.getInstance("RSA").generatePublic(
+            X509EncodedKeySpec(Base64.getDecoder().decode(body))
+        )
+
+        val manifest = UpdateManifestVerifier(publicKey).verify(
+            raw = raw,
+            expectedProduct = "roozyar",
+            expectedPlatform = "android",
+            expectedChannel = "stable",
+            appPackage = "ir.roozyaar.app"
+        )
+        assertEquals("1.1.0", manifest.latestVersion)
+        assertEquals(2L, manifest.versionCode)
+        assertEquals("بهبود پایداری و تجربه روزمره", manifest.releaseNotes)
     }
 
     @Test

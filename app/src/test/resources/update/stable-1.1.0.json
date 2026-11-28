@@ -1,0 +1,16 @@
+{
+  "payload": {
+    "product_id": "roozyar",
+    "platform": "android",
+    "latest_version": "1.1.0",
+    "force_update": false,
+    "update_policy": "optional",
+    "release_channel": "stable",
+    "download_url": "https://cafebazaar.ir/app/ir.roozyaar.app",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "release_notes": "بهبود پایداری و تجربه روزمره",
+    "published_at": "2026-11-28T10:00:00Z",
+    "version_code": 2
+  },
+  "manifest_signature": "OCH+rEfqsJI+knEoUugB7+0G+tQeFvHpAoec3Dt641KuOGKjKh0cVno9j6GqC1BY7qiDXshrEbFIMfhgBHIDtN/ZZUhVuoe85Q+L0v+y7gydOhyYsNYBRF5qfX/dVpufAEhwN7yUCxa9WsRmUel4sOjOZpI+EJ3idEcT1I9M2oQrdjiSDmjDTgwto9ab9wn/NilaXL7fS5E80XlmDHfWPybwKlk2xmUJYPT8iG4FX/NmOr2f7ZVI0t5OD4g1+BOUluQzI/ND9SA0UF0ZRSZlDwFCrkHjYXdG49w4yflMSeyrWm2CR9OwDBc/qM3Dp9vrI7yFMo7FrujxBBBAluxcGhD87PpK2thNz/2Psnr6xHRRVHszNqV66wHQaZGPgNn+FvIzGBHHO7QL2QIV8Ii1IFpv7oSTJRjKF8CDZOH1m1qBjgOr+uiLoG4x5QSn3Gu16L8INc0kf2fAOuMxXH7ENhLWw4j96q3bPe7h9Ug1CeG8Oc4ydhC3H07GpTXeY9ZC"
+}
