@@ -5,12 +5,12 @@
 
 | شناسه | کار | وضعیت | معیار تکمیل قابل اندازه‌گیری | شواهد |
 |---|---|---|---|---|
-| INF-01 | CI ساخت و تست | DONE | Workflow سبز با Unit Test، Lint و APK | Run 46077348733 |
-| INF-02 | Quality Check | DONE | Wrapper validation، ممنوعیت Keystore، Lint | Run 46075012271 |
+| INF-01 | CI ساخت و تست | DONE | Workflow سبز با Unit Test، Lint و APK | Run 46112790740 |
+| INF-02 | Quality Check | DONE | Wrapper validation، ممنوعیت Keystore، اعتبارسنجی رجیستری، Lint | Run 46112790694 |
 | INF-03 | Release APK/AAB | DONE | آپلود APK و AAB در هر اجرا | Run 46075039070 |
 | INF-04 | امضای Release در CI | BLOCKED | `apksigner verify` روی خروجی CI | نیاز به Secretهای کاربر |
 | INF-05 | انتشار مانیفست به‌روزرسانی | REVIEW | Workflow امضا و انتشار روی Pages | `publish-update.yml`؛ نیاز به Secret و Pages |
-| UPD-01 | هسته به‌روزرسانی امن | DONE | SemVer، CanonicalJson، تأیید RSA و سیاست‌ها | ۱۷ آزمون واحد |
+| UPD-01 | هسته به‌روزرسانی امن | DONE | SemVer، CanonicalJson، تأیید RSA و سیاست‌ها | ۱۸ آزمون واحد + Fixture ابزار انتشار |
 | UPD-02 | UI اختیاری/اجباری و بررسی دستی | DONE | دیالوگ، صفحه اجباری، ردیف تنظیمات، عدم نمایش پس از «بعداً» | ۳ آزمون Compose |
 | UPD-03 | ابزار و رجیستری انتشار | DONE | validate-config، create، sign، verify و Schema | اجرای محلی validate-config |
 | UPD-04 | اولین مانیفست عمومی | BLOCKED | دریافت ۲۰۰ از آدرس Pages و بررسی در اپ | نیاز به Secret، Pages و انتشار در بازار |

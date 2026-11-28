@@ -4,8 +4,8 @@
 
 | Workflow | Run | نتیجه |
 |---|---|---|
-| Android CI | [46112200684](https://github.com/mrabolfazl13/roozyar/actions/runs/46112200684) | ✅ موفق (Unit + Lint + APK + Emulator) |
-| Quality Check | جدیدترین اجرای شاخه master | در حال تأیید |
+| Android CI | [46112790740](https://github.com/mrabolfazl13/roozyar/actions/runs/46112790740) | ✅ موفق (Unit + Lint + APK + Emulator) |
+| Quality Check | [46112790694](https://github.com/mrabolfazl13/roozyar/actions/runs/46112790694) | ✅ موفق |
 | Android Release | [46075039070](https://github.com/mrabolfazl13/roozyar/actions/runs/46075039070) | ✅ موفق (بدون امضا) |
 
 ## آزمون واحد
@@ -14,8 +14,8 @@
 - ۸ آزمون در `DailyIntelligenceTest`: ترتیب عقب‌افتاده، حذف آینده/انجام‌شده، پیشنهاد شروع، اولویت عقب‌افتاده، حفظ زنجیره، هدف نزدیک، پیشنهاد تمرکز و خلاصه روز.
 - ۵ آزمون در `SemVerTest`: تحلیل نسخه، ترتیب عددی، pre-release، بی‌اثر بودن build metadata و رد نسخه‌های نامعتبر.
 - ۷ آزمون در `UpdatePolicyEngineTest`: اختیاری، forced، minimum_version، بی‌اثر بودن force در optional، نسخه برابر/کمتر، versionCode نزولی و حداقل نامعتبر.
-- ۵ آزمون در `UpdateManifestVerifierTest`: امضای معتبر، دست‌کاری payload، محصول/کانال اشتباه، مقصد غیربازار و نبود version_code.
-- نتیجه: **۳۳ از ۳۳ موفق**.
+- ۶ آزمون در `UpdateManifestVerifierTest`: امضای معتبر، دست‌کاری payload، محصول/کانال اشتباه، مقصد غیربازار، نبود version_code و پذیرش Fixture امضاشده با `tools/update_manager.py` و کلید واقعی.
+- نتیجه: **۳۴ از ۳۴ موفق**.
 - باگ واقعی کشف‌شده: `isLeapYear` مقدار بازگشتی `jalCal` را اشتباه تفسیر می‌کرد و ۱۳۹۹ را کبیسه نمی‌شناخت. اصلاح شد.
 
 ## آزمون Instrumentation
