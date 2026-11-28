@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -78,6 +79,9 @@ import ir.roozyaar.app.ui.screens.SettingsScreen
 import ir.roozyaar.app.ui.screens.StatsScreen
 import ir.roozyaar.app.ui.screens.TaskDetailScreen
 import ir.roozyaar.app.ui.screens.TasksScreen
+import ir.roozyaar.app.ui.screens.update.UpdateOverlay
+import ir.roozyaar.app.ui.screens.update.UpdatePhase
+import ir.roozyaar.app.ui.screens.update.UpdateViewModel
 import ir.roozyaar.app.ui.theme.LocalReduceMotion
 import ir.roozyaar.app.ui.theme.RoozyaarBackground
 import ir.roozyaar.app.ui.theme.RoozyaarTheme
@@ -99,6 +103,22 @@ private val navItems = listOf(
 fun RoozyaarRoot(vm: AppViewModel, settings: AppSettings) {
     val data by vm.data.collectAsStateWithLifecycle()
     val message by vm.message.collectAsStateWithLifecycle()
+    val updateViewModel: UpdateViewModel = viewModel()
+    val updateState by updateViewModel.state.collectAsStateWithLifecycle()
+
+    if (updateState.phase == UpdatePhase.FORCED) {
+        RoozyaarBackground {
+            UpdateOverlay(
+                state = updateState,
+                onRetry = { updateViewModel.check(manual = true) },
+                onDismiss = {},
+                onOpenBazaar = updateViewModel::openBazaar,
+                onCloseMessage = updateViewModel::closeMessage
+            )
+        }
+        return
+    }
+
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val route = backStackEntry?.destination?.route
@@ -192,7 +212,8 @@ fun RoozyaarRoot(vm: AppViewModel, settings: AppSettings) {
                 SettingsScreen(
                     vm, data, settings,
                     onNavigate = ::navigateDetail,
-                    onBack = { navController.popBackStack() }
+                    onBack = { navController.popBackStack() },
+                    onCheckUpdate = { updateViewModel.check(manual = true) }
                 )
             }
             composable(Routes.NOTIFICATIONS) {
@@ -354,6 +375,14 @@ fun RoozyaarRoot(vm: AppViewModel, settings: AppSettings) {
             Spacer(Modifier.height(10.dp))
         }
     }
+
+    UpdateOverlay(
+        state = updateState,
+        onRetry = { updateViewModel.check(manual = true) },
+        onDismiss = updateViewModel::dismissOptional,
+        onOpenBazaar = updateViewModel::openBazaar,
+        onCloseMessage = updateViewModel::closeMessage
+    )
 }
 
 @Composable

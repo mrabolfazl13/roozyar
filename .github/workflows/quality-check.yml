@@ -23,10 +23,13 @@ jobs:
 
       - name: Reject committed signing material
         run: |
-          if git ls-files | grep -E '\.(jks|keystore)$'; then
+          if git ls-files | grep -E '\.(jks|keystore)$|update_signing_private'; then
             echo 'Signing material must never be committed.'
             exit 1
           fi
+
+      - name: Validate update product registry
+        run: python tools/update_manager.py validate-config
 
       - name: Reject accidental absolute SDK paths
         run: |

@@ -52,7 +52,8 @@ fun SettingsScreen(
     data: AppData,
     settings: AppSettings,
     onNavigate: (String) -> Unit,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onCheckUpdate: () -> Unit
 ) {
     val palette = RoozyaarTheme.colors
     var showDemoConfirm by remember { mutableStateOf(false) }
@@ -150,6 +151,14 @@ fun SettingsScreen(
                     subtitle = "نسخه ۱.۰.۰",
                     icon = RoozyaarIcons.Info,
                     onClick = { onNavigate(Routes.ABOUT) }
+                )
+                Divider()
+                RoozyaarSettingRow(
+                    title = "به‌روزرسانی روزیار",
+                    subtitle = "بررسی نسخه تازه در بازار",
+                    icon = RoozyaarIcons.Download,
+                    trailingText = "بررسی",
+                    onClick = onCheckUpdate
                 )
                 Divider()
                 RoozyaarSettingRow(

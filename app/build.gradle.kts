@@ -16,6 +16,15 @@ android {
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
+
+        val updateBaseUrl = (System.getenv("UPDATE_MANIFEST_BASE_URL")
+            ?: "https://mrabolfazl13.github.io/roozyar").trimEnd('/')
+        val updateChannel = System.getenv("UPDATE_CHANNEL") ?: "stable"
+        buildConfigField("String", "UPDATE_MANIFEST_BASE_URL", "\"$updateBaseUrl\"")
+        buildConfigField("String", "UPDATE_PRODUCT_ID", "\"roozyar\"")
+        buildConfigField("String", "UPDATE_PLATFORM", "\"android\"")
+        buildConfigField("String", "UPDATE_CHANNEL", "\"$updateChannel\"")
+        buildConfigField("boolean", "UPDATE_ENABLED", "true")
     }
 
     signingConfigs {
@@ -62,7 +71,9 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.2")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.2")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.2")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.2")
     implementation("androidx.navigation:navigation-compose:2.9.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
 
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")

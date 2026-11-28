@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "products": [
+    {
+      "id": "roozyar",
+      "name": "روزیار",
+      "platforms": ["android"],
+      "channels": ["stable", "beta"],
+      "package_name": "ir.roozyaar.app",
+      "distribution": "Cafe Bazaar only"
+    }
+  ]
+}
