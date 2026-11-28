@@ -65,7 +65,7 @@ class UpdatePolicyEngineTest {
     @Test
     fun equalOrLowerVersionIsUpToDate() {
         assertTrue(UpdatePolicyEngine.evaluate(manifest(latest = "1.0.0"), "1.0.0", 1) is UpdateDecision.UpToDate)
-        assertTrue(UpdatePolicyEngine.evaluate(manifest(latest = "0.9.0"), "1.0.0", 1) is UpdateDecision.UpToDate)
+        assertTrue(UpdatePolicyEngine.evaluate(manifest(latest = "0.9.5", minimum = null), "1.0.0", 1) is UpdateDecision.UpToDate)
     }
 
     @Test
