@@ -9,13 +9,18 @@
 | INF-02 | Quality Check | DONE | Wrapper validation، ممنوعیت Keystore، Lint | Run 46075012271 |
 | INF-03 | Release APK/AAB | DONE | آپلود APK و AAB در هر اجرا | Run 46075039070 |
 | INF-04 | امضای Release در CI | BLOCKED | `apksigner verify` روی خروجی CI | نیاز به Secretهای کاربر |
+| INF-05 | انتشار مانیفست به‌روزرسانی | REVIEW | Workflow امضا و انتشار روی Pages | `publish-update.yml`؛ نیاز به Secret و Pages |
+| UPD-01 | هسته به‌روزرسانی امن | DONE | SemVer، CanonicalJson، تأیید RSA و سیاست‌ها | ۱۷ آزمون واحد |
+| UPD-02 | UI اختیاری/اجباری و بررسی دستی | DONE | دیالوگ، صفحه اجباری، ردیف تنظیمات، عدم نمایش پس از «بعداً» | ۳ آزمون Compose |
+| UPD-03 | ابزار و رجیستری انتشار | DONE | validate-config، create، sign، verify و Schema | اجرای محلی validate-config |
+| UPD-04 | اولین مانیفست عمومی | BLOCKED | دریافت ۲۰۰ از آدرس Pages و بررسی در اپ | نیاز به Secret، Pages و انتشار در بازار |
 | CAL-01 | آزمون تقویم شمسی | DONE | ۸ آزمون سبز، شامل رفت‌وبرگشت یک سال | `PersianDateTest` |
 | CAL-02 | اصلاح سال کبیسه | DONE | `isLeapYear(1399)=true` و `isLeapYear(1400)=false` | CI سبز |
 | DB-01 | آزمون CRUD دیتابیس | DONE | آزمون Instrumentation برای هفت جدول | ۵ آزمون سبز، Run 46075757994 |
 | DB-02 | سیاست مهاجرت | TODO | تست ارتقا از نسخه ۱ به ۲ | — |
 | UI-01 | آزمون Compose ثبت کار | TODO | ساخت کار، بازگشت و مشاهده در فهرست | آزمون کارت پیشنهاد سبز است |
 | UI-02 | آزمون Compose کارت پیشنهاد | DONE | نمایش دلیل، عنوان و اجرای اکشن | ۱ آزمون سبز روی Emulator |
-| UI-02 | اسکرین‌شات خودکار صفحه‌ها | TODO | آپلود تصاویر ۱۸ صفحه در CI | — |
+| UI-03 | اسکرین‌شات خودکار صفحه‌ها | TODO | آپلود تصاویر ۱۸ صفحه در CI | — |
 | INT-01 | Priority Engine | IN_PROGRESS | حداقل ۱۰ سناریوی آزمون و دلیل قابل نمایش | امتیازدهی و ترتیب پیاده شد؛ ۳ آزمون مرتب‌سازی |
 | INT-06 | پیشنهاد روز و کارت داشبورد | REVIEW | پیشنهاد با دلیل، هدف قابل ناوبری و آزمون واحد | ۸ آزمون موتور، کارت در داشبورد، Run 46076475258 |
 | INT-02 | Daily Planner | TODO | تولید برنامه بدون تداخل زمانی و با محدودیت انرژی | — |

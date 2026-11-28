@@ -41,7 +41,7 @@ import ir.roozyaar.app.ui.components.SoftIcon
 import ir.roozyaar.app.ui.theme.RoozyaarTheme
 
 @Composable
-fun AboutScreen(onBack: () -> Unit) {
+fun AboutScreen(onBack: () -> Unit, onCheckUpdate: () -> Unit) {
     val palette = RoozyaarTheme.colors
     val uriHandler = LocalUriHandler.current
     Column(Modifier.fillMaxSize().navigationBarsPadding()) {
@@ -127,7 +127,7 @@ fun AboutScreen(onBack: () -> Unit) {
                     Text("حریم خصوصی واقعی", style = MaterialTheme.typography.titleSmall, color = palette.ink, fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(3.dp))
                     Text(
-                        "بدون حساب، بدون سرور. همه داده‌ها در SQLite روی همین دستگاه ذخیره می‌شوند. پشتیبان‌گیری هم فقط با فایل خودت انجام می‌شود.",
+                        "بدون حساب و بدون Analytics. همه داده‌ها در SQLite روی همین دستگاه ذخیره می‌شوند. تنها درخواست شبکه، مانیفست عمومی و امضاشده به‌روزرسانی است؛ هیچ داده‌ای همراه آن نمی‌رود.",
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.muted
                     )
@@ -152,6 +152,14 @@ fun AboutScreen(onBack: () -> Unit) {
                     onClick = {
                         runCatching { uriHandler.openUri("https://github.com/mrabolfazl13/roozyar") }
                     }
+                )
+                FeatureDivider()
+                RoozyaarSettingRow(
+                    title = "بررسی به‌روزرسانی",
+                    subtitle = "دریافت امن نسخه تازه از بازار",
+                    icon = RoozyaarIcons.Download,
+                    trailingText = "بررسی",
+                    onClick = onCheckUpdate
                 )
             }
             Spacer(Modifier.height(26.dp))

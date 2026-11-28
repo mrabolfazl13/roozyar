@@ -226,7 +226,10 @@ fun RoozyaarRoot(vm: AppViewModel, settings: AppSettings) {
                 BackupScreen(vm, data, settings, onBack = { navController.popBackStack() })
             }
             composable(Routes.ABOUT) {
-                AboutScreen(onBack = { navController.popBackStack() })
+                AboutScreen(
+                    onBack = { navController.popBackStack() },
+                    onCheckUpdate = { updateViewModel.check(manual = true) }
+                )
             }
             composable(
                 Routes.TASK_DETAIL,

@@ -14,6 +14,7 @@
 - **تم روشن/تاریک/سیستم**، چهار رنگ تأکیدی، اندازه نوشته، کاهش حرکت، لرزش لمسی و ذخیره تنظیمات.
 - **یادآورهای محلی** با احترام به ساعات سکوت، اعلان آزمایشی و زمان‌بندی مجدد پس از بوت.
 - **پشتیبان‌گیری JSON** با فایل واقعی، بازیابی، کپی متن و گزارش نتیجه.
+- **به‌روزرسانی امن و بی‌سرور**: بررسی خودکار مانیفست امضاشده در GitHub Pages، دیالوگ اختیاری یا صفحه اجباری، و انتقال به صفحه رسمی بازار. روزیار هیچ APKای دانلود یا نصب نمی‌کند.
 - **پیشنهاد امروز** با موتور قاعده‌محور و دلیل قابل توضیح؛ اولویت عقب‌افتاده‌ها، حفظ زنجیره عادت و هشدار هدف نزدیک.
 
 ## صفحه‌ها
@@ -45,6 +46,8 @@
 app/src/main/java/ir/roozyaar/app/
 ├── MainActivity.kt              # edge-to-edge + ViewModel + تم
 ├── AppViewModel.kt              # وضعیت اپ، CRUD، پیام‌ها، تنظیمات
+├── core/update/                 # SemVer، CanonicalJson، تأیید امضای مانیفست
+├── data/update/                 # دریافت مانیفست HTTPS و بازکردن بازار
 ├── data/
 │   ├── Models.kt                # Task, Habit, Goal, Note, FocusSession, AppData
 │   ├── RoozyaarDatabase.kt      # SQLiteOpenHelper و اسکیمای هفت جدول
@@ -83,16 +86,19 @@ Build و تست Buildمحور فقط در GitHub Actions اجرا می‌شون�
 - **Android CI**: تست واحد، Lint و APK دیباگ — [Workflow](https://github.com/mrabolfazl13/roozyar/actions/workflows/android-ci.yml)
 - **Quality Check**: اعتبارسنجی Wrapper، ممنوعیت Commit شدن Keystore و Lint — [Workflow](https://github.com/mrabolfazl13/roozyar/actions/workflows/quality-check.yml)
 - **Android Release**: APK و AAB — [Workflow](https://github.com/mrabolfazl13/roozyar/actions/workflows/android-release.yml)
+- **Publish signed update manifest**: امضا و انتشار مانیفست روی GitHub Pages — [Workflow](https://github.com/mrabolfazl13/roozyar/actions/workflows/publish-update.yml)
 
 خروجی‌ها در بخش Artifacts همان اجرا قابل دانلود هستند. برای امضای Release در CI باید این Secretها تنظیم شوند:
 
 `ROOZYAR_KEYSTORE_BASE64` · `ROOZYAR_KEYSTORE_PASSWORD` · `ROOZYAR_KEY_ALIAS` · `ROOZYAR_KEY_PASSWORD`
 
-بدون این Secretها، خروجی Release بدون امضا تولید می‌شود.
+برای انتشار مانیفست به‌روزرسانی، Secret جداگانه `UPDATE_SIGNING_PRIVATE_KEY_PEM` لازم است. کلید عمومی داخل برنامه در `app/src/main/res/raw/update_public_key.pem` قرار دارد و کلید خصوصی هرگز Commit نمی‌شود. جزئیات در [updates/README.md](updates/README.md).
+
+بدون Secretهای امضا، خروجی Release بدون امضا تولید می‌شود و انتشار مانیفست متوقف می‌شود.
 
 ### وضعیت کیفیت
 
-- ۱۶ آزمون واحد (تقویم و موتور پیشنهاد) و ۶ آزمون Instrumentation (دیتابیس و Compose) روی Emulator API 30 در CI سبز است.
+- ۳۳ آزمون واحد (تقویم، موتور پیشنهاد، SemVer، سیاست به‌روزرسانی و تأیید مانیفست) و ۹ آزمون Instrumentation (دیتابیس و Compose) روی Emulator API 30 در CI اجرا می‌شوند.
 - `lintDebug` بدون خطای مسدودکننده اجرا می‌شود.
 - APK دیباگ، APK ریلیز و AAB در CI تولید می‌شوند.
 - آزمون سفر کامل UI و بازبینی روی دستگاه واقعی هنوز انجام نشده است.
@@ -109,10 +115,13 @@ Build و تست Buildمحور فقط در GitHub Actions اجرا می‌شون�
 - [گزارش تست](TEST_REPORT.md)
 - [گزارش عملکرد](PERFORMANCE_REPORT.md)
 - [چک‌لیست انتشار](RELEASE_CHECKLIST.md)
+- [سامانه به‌روزرسانی](updates/README.md)
 
 ## حریم خصوصی
 
-روزیار هیچ داده‌ای را به سرور ارسال نمی‌کند. تنها دسترسی‌های اعلام‌شده در مانیفست، اعلان محلی و زمان‌بندی مجدد پس از راه‌اندازی دستگاه است. فایل پشتیبان فقط با انتخاب خود کاربر از Storage Access Framework خوانده یا نوشته می‌شود.
+روزیار هیچ داده کاربر، پایگاه داده، عادت یا شناسه‌ای را به سرور ارسال نمی‌کند. تنها درخواست شبکه، دریافت مانیفست عمومی به‌روزرسانی از GitHub Pages در Build ریلیز است؛ این درخواست هیچ داده کاربر را همراه ندارد. اعلان محلی، زمان‌بندی مجدد پس از بوت و بازکردن صفحه بازار از دسترسی‌های اعلام‌شده‌اند. فایل پشتیبان فقط با انتخاب خود کاربر از Storage Access Framework خوانده یا نوشته می‌شود.
+
+روزیار مجوز `REQUEST_INSTALL_PACKAGES` ندارد و هیچ APKای دانلود یا نصب نمی‌کند. به‌روزرسانی فقط با انتقال به صفحه رسمی برنامه در بازار انجام می‌شود.
 
 ## اعتبارها
 
