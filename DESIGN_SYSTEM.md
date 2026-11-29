@@ -1,4 +1,4 @@
-# سیستم طراحی روزیار
+# سیستم طراحی روزکاو
 
 مرجع کامل بصری: [DESIGN.md](DESIGN.md). این سند قرارداد پیاده‌سازی است.
 
@@ -30,7 +30,7 @@ Modern Editorial + Soft Premium + Minimal Organic. پس‌زمینه کاغذی 
 
 ## کامپوننت‌ها
 
-`RoozyaarButton`، `RoozyaarIconButton`، `RoozyaarProgressRing`، `RoozyaarTaskItem`، `RoozyaarHabitCard`، `RoozyaarGoalCard`، `RoozyaarTimeline`، `RoozyaarBottomBar`، `RoozyaarBottomSheet`، `RoozyaarDialog`، `RoozyaarDatePicker`، `RoozyaarTextField`، `RoozyaarChip`، `RoozyaarEmptyState`، `RoozyaarStatisticsChart`، `RoozyaarSparkline`، `EditorialHeader`.
+`RoozkavButton`، `RoozkavIconButton`، `RoozkavProgressRing`، `RoozkavTaskItem`، `RoozkavHabitCard`، `RoozkavGoalCard`، `RoozkavTimeline`، `RoozkavBottomBar`، `RoozkavBottomSheet`، `RoozkavDialog`، `RoozkavDatePicker`، `RoozkavTextField`، `RoozkavChip`، `RoozkavEmptyState`، `RoozkavStatisticsChart`، `RoozkavSparkline`، `EditorialHeader`.
 
 ## حرکت
 

@@ -1,2 +1,2 @@
-# Roozyaar release rules
--keep class ir.roozyaar.app.data.** { *; }
+# Roozkav release rules
+-keep class ir.roozkav.app.data.** { *; }

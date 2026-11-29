@@ -1,11 +1,11 @@
-# سامانه به‌روزرسانی روزیار
+# سامانه به‌روزرسانی روزکاو
 
 این پوشه مانیفست‌های امضاشده را نگه می‌دارد. سامانه بدون سرور و حساب کاربری کار می‌کند: GitHub Actions مانیفست را امضا می‌کند، GitHub Pages آن را منتشر می‌کند و کلاینت اندروید فقط برای بررسی نسخه یک درخواست HTTPS می‌فرستد.
 
 ## قواعد
 
-- **دانلود و نصب اندروید فقط از برنامه بازار انجام می‌شود.** روزیار هیچ APKای دانلود یا نصب نمی‌کند، `REQUEST_INSTALL_PACKAGES` ندارد و FileProvider برای نصب ندارد.
-- مانیفست اندروید فقط وقتی پذیرفته می‌شود که `download_url` دقیقاً صفحه رسمی همین برنامه در بازار باشد: `https://cafebazaar.ir/app/ir.roozyaar.app` یا `bazaar://details?id=ir.roozyaar.app`.
+- **دانلود و نصب اندروید فقط از برنامه بازار انجام می‌شود.** روزکاو هیچ APKای دانلود یا نصب نمی‌کند، `REQUEST_INSTALL_PACKAGES` ندارد و FileProvider برای نصب ندارد.
+- مانیفست اندروید فقط وقتی پذیرفته می‌شود که `download_url` دقیقاً صفحه رسمی همین برنامه در بازار باشد: `https://cafebazaar.ir/app/ir.roozkav.app` یا `bazaar://details?id=ir.roozkav.app`.
 - برنامه ابتدا مانیفست را با کلید عمومی داخل APK اعتبارسنجی می‌کند؛ سپس کاربر را با دیپ‌لینک به بازار می‌فرستد. نصب و بررسی امضای بسته توسط بازار و اندروید انجام می‌شود.
 - `sha256` برای حسابرسی فایل تحویلی است. برنامه اندروید آن را برای نصب مستقیم استفاده نمی‌کند، چون فایلی دریافت نمی‌کند.
 - هیچ به‌روزرسانی‌ای فقط به دلیل وجود نسخه جدید اجباری نمی‌شود. `force_update` باید صریحاً `true` باشد و سیاست نیز اجازه بدهد.
@@ -18,14 +18,14 @@
 برای محصول، پلتفرم و کانال یک فایل مستقل وجود دارد:
 
 ```text
-updates/roozyar/android/stable.json
-updates/roozyar/android/beta.json
+updates/roozkav/android/stable.json
+updates/roozkav/android/beta.json
 ```
 
 آدرس عمومی پیش‌فرض:
 
 ```text
-https://mrabolfazl13.github.io/roozyar/roozyar/android/stable.json
+https://mrabolfazl13.github.io/roozyar/roozkav/android/stable.json
 ```
 
 Workflow فایل‌های داخل `updates/` را به ریشه شاخه `gh-pages` منتشر می‌کند. در تنظیمات GitHub باید Pages روی شاخه `gh-pages` و پوشه `/ (root)` تنظیم شود. در صورت نیاز، آدرس پایه را با متغیر محیطی `UPDATE_MANIFEST_BASE_URL` هنگام Build تغییر دهید.
@@ -35,14 +35,14 @@ Workflow فایل‌های داخل `updates/` را به ریشه شاخه `gh-p
 ```json
 {
   "payload": {
-    "product_id": "roozyar",
+    "product_id": "roozkav",
     "platform": "android",
     "latest_version": "1.1.0",
     "minimum_supported_version": "1.0.0",
     "force_update": false,
     "update_policy": "optional",
     "release_channel": "stable",
-    "download_url": "https://cafebazaar.ir/app/ir.roozyaar.app",
+    "download_url": "https://cafebazaar.ir/app/ir.roozkav.app",
     "sha256": "<64 hex>",
     "release_notes": "تغییرات این نسخه",
     "published_at": "2026-11-28T10:00:00Z",
@@ -79,7 +79,7 @@ Workflow فایل‌های داخل `updates/` را به ریشه شاخه `gh-p
 2. در GitHub، Actions → «Publish signed update manifest» → Run workflow.
 3. نسخه، `version_code`، هش، یادداشت انتشار و سیاست را وارد کنید.
 4. Workflow مانیفست را می‌سازد، با کلید خصوصی امضا می‌کند، با کلید عمومی داخل مخزن بررسی می‌کند و روی `gh-pages` می‌گذارد.
-5. در برنامه، «تنظیمات → به‌روزرسانی روزیار» را بزنید و مانیفست منتشرشده را بررسی کنید.
+5. در برنامه، «تنظیمات → به‌روزرسانی روزکاو» را بزنید و مانیفست منتشرشده را بررسی کنید.
 
 ## اجرای محلی ابزار
 

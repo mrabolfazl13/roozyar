@@ -4,12 +4,12 @@ plugins {
 }
 
 android {
-    namespace = "ir.roozyaar.app"
+    namespace = "ir.roozkav.app"
     compileSdk = 36
     buildToolsVersion = "36.1.0"
 
     defaultConfig {
-        applicationId = "ir.roozyaar.app"
+        applicationId = "ir.roozkav.app"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
@@ -21,7 +21,7 @@ android {
             ?: "https://mrabolfazl13.github.io/roozyar").trimEnd('/')
         val updateChannel = System.getenv("UPDATE_CHANNEL") ?: "stable"
         buildConfigField("String", "UPDATE_MANIFEST_BASE_URL", "\"$updateBaseUrl\"")
-        buildConfigField("String", "UPDATE_PRODUCT_ID", "\"roozyar\"")
+        buildConfigField("String", "UPDATE_PRODUCT_ID", "\"roozkav\"")
         buildConfigField("String", "UPDATE_PLATFORM", "\"android\"")
         buildConfigField("String", "UPDATE_CHANNEL", "\"$updateChannel\"")
         buildConfigField("boolean", "UPDATE_ENABLED", "true")

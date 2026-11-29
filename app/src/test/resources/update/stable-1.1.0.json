@@ -1,16 +1,16 @@
 {
   "payload": {
-    "product_id": "roozyar",
+    "product_id": "roozkav",
     "platform": "android",
     "latest_version": "1.1.0",
     "force_update": false,
     "update_policy": "optional",
     "release_channel": "stable",
-    "download_url": "https://cafebazaar.ir/app/ir.roozyaar.app",
+    "download_url": "https://cafebazaar.ir/app/ir.roozkav.app",
     "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
     "release_notes": "بهبود پایداری و تجربه روزمره",
     "published_at": "2026-11-28T10:00:00Z",
     "version_code": 2
   },
-  "manifest_signature": "OCH+rEfqsJI+knEoUugB7+0G+tQeFvHpAoec3Dt641KuOGKjKh0cVno9j6GqC1BY7qiDXshrEbFIMfhgBHIDtN/ZZUhVuoe85Q+L0v+y7gydOhyYsNYBRF5qfX/dVpufAEhwN7yUCxa9WsRmUel4sOjOZpI+EJ3idEcT1I9M2oQrdjiSDmjDTgwto9ab9wn/NilaXL7fS5E80XlmDHfWPybwKlk2xmUJYPT8iG4FX/NmOr2f7ZVI0t5OD4g1+BOUluQzI/ND9SA0UF0ZRSZlDwFCrkHjYXdG49w4yflMSeyrWm2CR9OwDBc/qM3Dp9vrI7yFMo7FrujxBBBAluxcGhD87PpK2thNz/2Psnr6xHRRVHszNqV66wHQaZGPgNn+FvIzGBHHO7QL2QIV8Ii1IFpv7oSTJRjKF8CDZOH1m1qBjgOr+uiLoG4x5QSn3Gu16L8INc0kf2fAOuMxXH7ENhLWw4j96q3bPe7h9Ug1CeG8Oc4ydhC3H07GpTXeY9ZC"
+  "manifest_signature": "z+TDYBgrNM0hTHx1lT56oqKSVAsbG5zWdCjfxQWU5sJeNk4XMzl0wR7uk2mQADD3AsTCK0+DF/JuwDkk/Ccw5y9E/YAq5/ua1EL5lO6TYZPWRvrtSknH7gP3dIuaJmVbmPWqc58wb+ijghmTa/sRMPxh1g9wp5/jZKeHMD3W0lf+DtCc3RMT/9e9KPO6hL8JOuiu/FdcA1VXCISHEA1CtfGDCp5x2W5l4ofFYwREhfBVu5LTNP3W75ki8vWzb5fsRBGvu87t0k+3OM0zfdJT7dV9M1wmV0yEtKdPRcEomQvJBiy0PUksjZHfAIce+XSsvjico3mvpTEutWDdEH4T9tFz8S+CjDBKw/TNTwzceW+M1+r7DgckfZEcHTd6eUKeLHSuGrwR1cghNYeHmHZTa7spopeVRwhwacyO1t7zTXmvRRlTsv49/X9/nJk0k/lwnZapoKJBimY2/pXEow0KjqFvyJAHcUl1ke07H2LhSs2DZ2TDaSi2BsFDM/CRPFbZ"
 }

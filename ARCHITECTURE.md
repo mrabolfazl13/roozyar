@@ -1,14 +1,14 @@
-# معماری روزیار
+# معماری روزکاو
 
 ## نمای کلی
 
-روزیار یک اپلیکیشن اندروید تک‌ماژوله با Kotlin و Jetpack Compose است. داده‌های کاربر کاملاً محلی‌اند و هیچ Backend، حساب کاربری یا Analytics وجود ندارد. تنها ارتباط شبکه‌ای، دریافت یک مانیفست عمومی و امضاشده به‌روزرسانی در Build ریلیز است.
+روزکاو یک اپلیکیشن اندروید تک‌ماژوله با Kotlin و Jetpack Compose است. داده‌های کاربر کاملاً محلی‌اند و هیچ Backend، حساب کاربری یا Analytics وجود ندارد. تنها ارتباط شبکه‌ای، دریافت یک مانیفست عمومی و امضاشده به‌روزرسانی در Build ریلیز است.
 
 ```text
 MainActivity
   └─ AppViewModel (StateFlow<AppData>، عملیات CRUD، پیام‌ها، تنظیمات)
-       ├─ RoozyaarRepository
-       │    ├─ RoozyaarDatabase (SQLiteOpenHelper، نسخه ۱)
+       ├─ RoozkavRepository
+       │    ├─ RoozkavDatabase (SQLiteOpenHelper، نسخه ۱)
        │    └─ Backup JSON (export/import)
        ├─ SettingsStore (SharedPreferences + StateFlow)
        └─ ReminderScheduler (AlarmManager)
@@ -27,7 +27,7 @@ ui/
 
 - **UI**: Compose؛ صفحه‌ها داده و اکشن‌ها را از `AppViewModel` می‌گیرند. ناوبری با Navigation Compose و مسیرهای رشته‌ای انجام می‌شود.
 - **State**: `AppViewModel` کل `AppData` را در `StateFlow` نگه می‌دارد و پس از هر تغییر، از Repository بازخوانی می‌کند.
-- **Data**: `RoozyaarRepository` کوئری‌های SQL و نگاشت Cursor به مدل‌ها را انجام می‌دهد. پشتیبان‌گیری JSON در همین لایه است.
+- **Data**: `RoozkavRepository` کوئری‌های SQL و نگاشت Cursor به مدل‌ها را انجام می‌دهد. پشتیبان‌گیری JSON در همین لایه است.
 - **Settings**: `SettingsStore` روی SharedPreferences؛ شامل تم، رنگ، اندازه نوشته، اعلان و آخرین پشتیبان.
 - **Notifications**: `ReminderScheduler` با AlarmManager؛ `ReminderReceiver` اعلان می‌سازد و `BootReceiver` پس از بوت دوباره زمان‌بندی می‌کند.
 - **Update**: `UpdateViewModel` در startup یک بررسی بی‌صدا انجام می‌دهد. `UpdateRepository` فقط HTTPS را می‌پذیرد، اندازه پاسخ را محدود می‌کند و مانیفست را پیش از اعتماد به هر فیلد با کلید عمومی داخل APK تأیید می‌کند. سیاست‌ها در `UpdatePolicyEngine` خالص و بدون وابستگی اندروید هستند. مقصد نهایی فقط صفحه رسمی بازار است؛ هیچ APKای دانلود یا نصب نمی‌شود. در Build دیباگ بررسی غیرفعال است.

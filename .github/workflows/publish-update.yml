@@ -101,7 +101,7 @@ jobs:
           set -euo pipefail
           trap 'rm -f "$RUNNER_TEMP/update_signing_key.pem"' EXIT
           create_args=(
-            --product roozyar
+            --product roozkav
             --platform android
             --channel "$CHANNEL"
             --version "$VERSION"
@@ -123,7 +123,7 @@ jobs:
           python tools/update_manager.py verify \
             --manifest "$RUNNER_TEMP/manifest.json" \
             --public-key app/src/main/res/raw/update_public_key.pem
-          target="updates/roozyar/android/$CHANNEL.json"
+          target="updates/roozkav/android/$CHANNEL.json"
           mkdir -p "$(dirname "$target")"
           cp "$RUNNER_TEMP/manifest.json" "$target"
           echo "Manifest written to $target"
@@ -136,4 +136,4 @@ jobs:
           publish_dir: ./updates
           destination_dir: .
           keep_files: true
-          commit_message: "update: roozyar android ${{ inputs.channel }} ${{ inputs.version }}"
+          commit_message: "update: roozkav android ${{ inputs.channel }} ${{ inputs.version }}"

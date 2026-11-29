@@ -1,6 +1,6 @@
 # اسکیمای دیتابیس
 
-فایل: `roozyar.db` — پیاده‌سازی: `SQLiteOpenHelper` — نسخه: ۱.
+فایل: `roozkav.db` — پیاده‌سازی: `SQLiteOpenHelper` — نسخه: ۱.
 
 ## جدول‌ها
 

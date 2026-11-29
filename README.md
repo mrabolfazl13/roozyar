@@ -1,6 +1,6 @@
-# روزیار · Roozyar
+# روزکاو · Roozkav
 
-روزیار یک اپلیکیشن اندروید فارسی و راست‌به‌چپ برای مدیریت آرام کارها، عادت‌ها، هدف‌ها، یادداشت‌ها و زمان تمرکز است. رابط کاربری از صفر طراحی شده و به‌جای ظاهر پیش‌فرض Material، از یک زبان بصری اختصاصی الهام‌گرفته از صفحه‌آرایی مجله، لایه‌های نرم و فرم‌های آلی استفاده می‌کند.
+روزکاو یک اپلیکیشن اندروید فارسی و راست‌به‌چپ برای مدیریت آرام کارها، عادت‌ها، هدف‌ها، یادداشت‌ها و زمان تمرکز است. رابط کاربری از صفر طراحی شده و به‌جای ظاهر پیش‌فرض Material، از یک زبان بصری اختصاصی الهام‌گرفته از صفحه‌آرایی مجله، لایه‌های نرم و فرم‌های آلی استفاده می‌کند.
 
 ![Android](https://img.shields.io/badge/Android-26%2B-38386C) ![Kotlin](https://img.shields.io/badge/Kotlin-2.3-A495D9) ![Compose](https://img.shields.io/badge/Jetpack%20Compose-BOM%202025.08-4FCFAD)
 
@@ -11,10 +11,10 @@
 - **داده واقعی و ماندگار** روی SQLite؛ هیچ حساب، سرور یا ارسال داده‌ای وجود ندارد.
 - **طراحی سفارشی**: پالت گرم کاغذی، هدرهای ادیتوریال، کارت‌های لایه‌ای، حلقه‌های پیشرفت و نمودارهای Canvas.
 - **تعامل‌های واقعی**: جست‌وجو، فیلتر، کشیدن برای حذف، بازگردانی، تأیید حذف، شیت‌های سفارشی، انتخابگر تاریخ و ساعت جلالی، میان‌بر ساخت سریع و FAB وابسته به زمینه.
-- **تم روشن/تاریک/سیستم**، چهار رنگ تأکیدی، اندازه نوشته، کاهش حرکت، لرزش لمسی و ذخیره تنظیمات.
+- **تم روشن/تاریک/سیستم**، شش رنگ تأکیدی، اندازه نوشته، کاهش حرکت، لرزش لمسی و ذخیره تنظیمات.
 - **یادآورهای محلی** با احترام به ساعات سکوت، اعلان آزمایشی و زمان‌بندی مجدد پس از بوت.
 - **پشتیبان‌گیری JSON** با فایل واقعی، بازیابی، کپی متن و گزارش نتیجه.
-- **به‌روزرسانی امن و بی‌سرور**: بررسی خودکار مانیفست امضاشده در GitHub Pages، دیالوگ اختیاری یا صفحه اجباری، و انتقال به صفحه رسمی بازار. روزیار هیچ APKای دانلود یا نصب نمی‌کند.
+- **به‌روزرسانی امن و بی‌سرور**: بررسی خودکار مانیفست امضاشده در GitHub Pages، دیالوگ اختیاری یا صفحه اجباری، و انتقال به صفحه رسمی بازار. روزکاو هیچ APKای دانلود یا نصب نمی‌کند.
 - **پیشنهاد امروز** با موتور قاعده‌محور و دلیل قابل توضیح؛ اولویت عقب‌افتاده‌ها، حفظ زنجیره عادت و هشدار هدف نزدیک.
 
 ## صفحه‌ها
@@ -38,20 +38,20 @@
 | ۱۵ | تنظیمات اعلان | `notifications` |
 | ۱۶ | ظاهر و دسترس‌پذیری | `appearance` |
 | ۱۷ | پشتیبان‌گیری و بازیابی | `backup` |
-| ۱۸ | درباره روزیار | `about` |
+| ۱۸ | درباره روزکاو | `about` |
 
 ## معماری
 
 ```text
-app/src/main/java/ir/roozyaar/app/
+app/src/main/java/ir/roozkav/app/
 ├── MainActivity.kt              # edge-to-edge + ViewModel + تم
 ├── AppViewModel.kt              # وضعیت اپ، CRUD، پیام‌ها، تنظیمات
 ├── core/update/                 # SemVer، CanonicalJson، تأیید امضای مانیفست
 ├── data/update/                 # دریافت مانیفست HTTPS و بازکردن بازار
 ├── data/
 │   ├── Models.kt                # Task, Habit, Goal, Note, FocusSession, AppData
-│   ├── RoozyaarDatabase.kt      # SQLiteOpenHelper و اسکیمای هفت جدول
-│   ├── RoozyaarRepository.kt    # خواندن/نوشتن، جست‌وجو، پشتیبان، بازیابی
+│   ├── RoozkavDatabase.kt      # SQLiteOpenHelper و اسکیمای هفت جدول
+│   ├── RoozkavRepository.kt    # خواندن/نوشتن، جست‌وجو، پشتیبان، بازیابی
 │   ├── SeedData.kt              # داده نمونه فقط در اجرای اول
 │   ├── AppSettings.kt           # SharedPreferences و StateFlow تنظیمات
 │   └── PersianDate.kt           # تبدیل و قالب‌بندی جلالی بدون وابستگی خارجی
@@ -75,7 +75,7 @@ app/src/main/java/ir/roozyaar/app/
 
 کامپوننت‌های اصلی در `ui/components` قرار دارند و همه با نام‌های خواسته‌شده پیاده شده‌اند:
 
-`RoozyaarButton` · `RoozyaarIconButton` · `RoozyaarProgressRing` · `RoozyaarTaskItem` · `RoozyaarHabitCard` · `RoozyaarGoalCard` · `RoozyaarTimeline` · `RoozyaarBottomBar` · `RoozyaarBottomSheet` · `RoozyaarDialog` · `RoozyaarDatePicker` · `RoozyaarTextField` · `RoozyaarChip` · `RoozyaarEmptyState` · `RoozyaarStatisticsChart`
+`RoozkavButton` · `RoozkavIconButton` · `RoozkavProgressRing` · `RoozkavTaskItem` · `RoozkavHabitCard` · `RoozkavGoalCard` · `RoozkavTimeline` · `RoozkavBottomBar` · `RoozkavBottomSheet` · `RoozkavDialog` · `RoozkavDatePicker` · `RoozkavTextField` · `RoozkavChip` · `RoozkavEmptyState` · `RoozkavStatisticsChart`
 
 جزئیات توکن‌ها، سفرهای کاربر و ماتریس حالت‌ها در [DESIGN.md](DESIGN.md) آمده است.
 
@@ -95,6 +95,10 @@ Build و تست Buildمحور فقط در GitHub Actions اجرا می‌شون�
 برای انتشار مانیفست به‌روزرسانی، Secret جداگانه `UPDATE_SIGNING_PRIVATE_KEY_PEM` لازم است. کلید عمومی داخل برنامه در `app/src/main/res/raw/update_public_key.pem` قرار دارد و کلید خصوصی هرگز Commit نمی‌شود. جزئیات در [updates/README.md](updates/README.md).
 
 بدون Secretهای امضا، خروجی Release بدون امضا تولید می‌شود و انتشار مانیفست متوقف می‌شود.
+
+### بستهٔ کافه‌بازار
+
+خروجی‌های فروشگاهی در [store/bazaar](store/bazaar/README.md) آماده شده‌اند: آیکون ۵۱۲×۵۱۲، سربرگ ۱۴۴۰×۵۷۶، نام، توضیح کوتاه ۵۸ کاراکتری، توضیحات کامل و سیاست حریم خصوصی. اسکرین‌شات‌ها توسط خودتان اضافه می‌شوند. فایل `.bin` بازار هنگام Release امضاشده در CI ساخته می‌شود و کنار AAB آپلود می‌شود.
 
 ### وضعیت کیفیت
 
@@ -119,11 +123,11 @@ Build و تست Buildمحور فقط در GitHub Actions اجرا می‌شون�
 
 ## حریم خصوصی
 
-روزیار هیچ داده کاربر، پایگاه داده، عادت یا شناسه‌ای را به سرور ارسال نمی‌کند. تنها درخواست شبکه، دریافت مانیفست عمومی به‌روزرسانی از GitHub Pages در Build ریلیز است؛ این درخواست هیچ داده کاربر را همراه ندارد. اعلان محلی، زمان‌بندی مجدد پس از بوت و بازکردن صفحه بازار از دسترسی‌های اعلام‌شده‌اند. فایل پشتیبان فقط با انتخاب خود کاربر از Storage Access Framework خوانده یا نوشته می‌شود.
+روزکاو هیچ داده کاربر، پایگاه داده، عادت یا شناسه‌ای را به سرور ارسال نمی‌کند. تنها درخواست شبکه، دریافت مانیفست عمومی به‌روزرسانی از GitHub Pages در Build ریلیز است؛ این درخواست هیچ داده کاربر را همراه ندارد. اعلان محلی، زمان‌بندی مجدد پس از بوت و بازکردن صفحه بازار از دسترسی‌های اعلام‌شده‌اند. فایل پشتیبان فقط با انتخاب خود کاربر از Storage Access Framework خوانده یا نوشته می‌شود.
 
-روزیار مجوز `REQUEST_INSTALL_PACKAGES` ندارد و هیچ APKای دانلود یا نصب نمی‌کند. به‌روزرسانی فقط با انتقال به صفحه رسمی برنامه در بازار انجام می‌شود.
+روزکاو مجوز `REQUEST_INSTALL_PACKAGES` ندارد و هیچ APKای دانلود یا نصب نمی‌کند. به‌روزرسانی فقط با انتقال به صفحه رسمی برنامه در بازار انجام می‌شود.
 
 ## اعتبارها
 
 - قلم [Vazirmatn](https://github.com/rastikerdar/vazirmatn) با مجوز SIL Open Font License 1.1؛ متن مجوز در `app/src/main/assets/OFL-Vazirmatn.txt`.
-- طراحی، پیاده‌سازی و متن‌های فارسی: روزیار.
+- طراحی، پیاده‌سازی و متن‌های فارسی: روزکاو.

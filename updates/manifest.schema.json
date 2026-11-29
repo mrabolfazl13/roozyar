@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://mrabolfazl13.github.io/roozyar/manifest.schema.json",
-  "title": "Roozyar signed update manifest payload",
+  "title": "Roozkav signed update manifest payload",
   "type": "object",
   "additionalProperties": false,
   "required": [

@@ -240,7 +240,7 @@ def args_openssl() -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="مدیریت مانیفست به‌روزرسانی روزیار")
+    parser = argparse.ArgumentParser(description="مدیریت مانیفست به‌روزرسانی روزکاو")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     config_parser = subparsers.add_parser("validate-config", help="اعتبارسنجی فهرست محصولات")

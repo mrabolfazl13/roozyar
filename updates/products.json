@@ -2,11 +2,11 @@
   "version": 1,
   "products": [
     {
-      "id": "roozyar",
-      "name": "روزیار",
+      "id": "roozkav",
+      "name": "روزکاو",
       "platforms": ["android"],
       "channels": ["stable", "beta"],
-      "package_name": "ir.roozyaar.app",
+      "package_name": "ir.roozkav.app",
       "distribution": "Cafe Bazaar only"
     }
   ]

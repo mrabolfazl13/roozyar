@@ -1,4 +1,4 @@
-# وضعیت فعلی روزیار
+# وضعیت فعلی روزکاو
 
 آخرین به‌روزرسانی: ۷ آذر ۱۴۰۵ (2026-11-28)
 آخرین Commit کد: `62faa78` — `test: verify publisher-signed manifest fixture`
@@ -13,7 +13,7 @@
 - ۱۸ مسیر ناوبری واقعی و ۱۸ صفحه Compose با حالت‌های خالی، پر، جست‌وجوی بدون نتیجه و تأیید حذف.
 - CRUD پایدار کارها، عادت‌ها، هدف‌ها و گام‌ها، یادداشت‌ها و جلسات تمرکز روی SQLite محلی.
 - تقویم شمسی مستقل از کتابخانه خارجی، اعداد فارسی، تاریخ و ساعت جلالی.
-- طراحی اختصاصی روشن/تاریک، چهار رنگ تأکیدی، مقیاس نوشته، کاهش حرکت و لرزش لمسی.
+- طراحی اختصاصی روشن/تاریک، شش رنگ تأکیدی، مقیاس نوشته، کاهش حرکت و لرزش لمسی.
 - پشتیبان JSON و بازیابی تراکنشی با گزارش نتیجه.
 - یادآورهای محلی با AlarmManager، احترام به ساعات سکوت و زمان‌بندی مجدد پس از بوت.
 - Workflowهای CI، Quality Check و Release؛ تولید APK دیباگ، APK ریلیز و AAB در GitHub Actions.
@@ -54,17 +54,17 @@
 
 ## فایل‌های تغییرکرده در این مرحله
 
-- `app/src/main/java/ir/roozyaar/app/core/update/`
-- `app/src/main/java/ir/roozyaar/app/data/update/`
-- `app/src/main/java/ir/roozyaar/app/domain/model/UpdateModels.kt`
-- `app/src/main/java/ir/roozyaar/app/domain/engine/UpdatePolicyEngine.kt`
-- `app/src/main/java/ir/roozyaar/app/ui/screens/update/`
-- `app/src/main/java/ir/roozyaar/app/ui/AppShell.kt`
-- `app/src/main/java/ir/roozyaar/app/ui/screens/SettingsScreen.kt`
+- `app/src/main/java/ir/roozkav/app/core/update/`
+- `app/src/main/java/ir/roozkav/app/data/update/`
+- `app/src/main/java/ir/roozkav/app/domain/model/UpdateModels.kt`
+- `app/src/main/java/ir/roozkav/app/domain/engine/UpdatePolicyEngine.kt`
+- `app/src/main/java/ir/roozkav/app/ui/screens/update/`
+- `app/src/main/java/ir/roozkav/app/ui/AppShell.kt`
+- `app/src/main/java/ir/roozkav/app/ui/screens/SettingsScreen.kt`
 - `app/src/main/res/raw/update_public_key.pem`
-- `app/src/test/java/ir/roozyaar/app/core/update/`
-- `app/src/test/java/ir/roozyaar/app/domain/engine/UpdatePolicyEngineTest.kt`
-- `app/src/androidTest/java/ir/roozyaar/app/ui/screens/update/UpdateOverlayTest.kt`
+- `app/src/test/java/ir/roozkav/app/core/update/`
+- `app/src/test/java/ir/roozkav/app/domain/engine/UpdatePolicyEngineTest.kt`
+- `app/src/androidTest/java/ir/roozkav/app/ui/screens/update/UpdateOverlayTest.kt`
 - `tools/update_manager.py`
 - `updates/`
 - `.github/workflows/publish-update.yml`
@@ -73,4 +73,4 @@
 
 ## قدم بعدی دقیق
 
-Secret `UPDATE_SIGNING_PRIVATE_KEY_PEM` را در GitHub تنظیم کنید، Pages را روی `gh-pages` فعال کنید و پس از انتشار نسخه ۱.۰.۰ در بازار، اولین مانیفست stable را با `version_code=1` یا بالاتر منتشر کنید. سپس بررسی دستی «تنظیمات → به‌روزرسانی روزیار» را روی یک دستگاه واقعی انجام دهید.
+Secret `UPDATE_SIGNING_PRIVATE_KEY_PEM` را در GitHub تنظیم کنید، Pages را روی `gh-pages` فعال کنید و پس از انتشار نسخه ۱.۰.۰ در بازار، اولین مانیفست stable را با `version_code=1` یا بالاتر منتشر کنید. سپس بررسی دستی «تنظیمات → به‌روزرسانی روزکاو» را روی یک دستگاه واقعی انجام دهید.

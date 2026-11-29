@@ -1,4 +1,4 @@
-# Roozyar — Design System & Experience Review
+# Roozkav — Design System & Experience Review
 
 > A Persian-first, right-to-left personal planning app built around calm momentum, not productivity pressure.
 
@@ -6,7 +6,7 @@
 
 **Modern Editorial + Soft Premium + Minimal Organic.**
 
-Roozyar borrows the hierarchy of a printed magazine (large Persian display type, generous margins, eyebrow labels, asymmetric emphasis) and the material warmth of paper (off-white canvas, ink typography, muted lavender, mint and amber). Surfaces are soft, rounded and layered; motion is slow enough to feel intentional. Nothing resembles a default Material admin panel.
+Roozkav borrows the hierarchy of a printed magazine (large Persian display type, generous margins, eyebrow labels, asymmetric emphasis) and the material warmth of paper (off-white canvas, ink typography, muted lavender, mint and amber). Surfaces are soft, rounded and layered; motion is slow enough to feel intentional. Nothing resembles a default Material admin panel.
 
 Principles:
 
@@ -18,7 +18,7 @@ Principles:
 
 ## 2. Visual tokens
 
-All tokens live in `ui/theme/Tokens.kt` and are exposed through `RoozyaarTheme.colors`.
+All tokens live in `ui/theme/Tokens.kt` and are exposed through `RoozkavTheme.colors`.
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
@@ -58,7 +58,7 @@ Accent choices (`AccentChoice`) shift the primary family to indigo, lavender, mi
 
 ## 3. RTL & localization rules
 
-- `LocalLayoutDirection` is forced to `Rtl` inside `RoozyaarTheme`; the app never depends on device locale.
+- `LocalLayoutDirection` is forced to `Rtl` inside `RoozkavTheme`; the app never depends on device locale.
 - Icons with direction (chevrons, back) are mirrored or chosen in reading direction.
 - `LocalLayoutDirection` is not used to flip numbers; Jalali dates are generated directly.
 - Jalali conversion is a dependency-free 33-year break algorithm, validated against 1403-01-01, 1403-12-30 and 1404-01-01.
@@ -82,7 +82,7 @@ Accent choices (`AccentChoice`) shift the primary family to indigo, lavender, mi
 | Statistics | Notice patterns without judgment | 7/30-day switch, focus hero with sparkline, bar chart, completion/adherence cards, best day |
 | Profile | Personal identity and shortcuts | Avatar and editable name, lifetime numbers, badges, grouped settings rows |
 | Settings | Control the product | Profile summary, General / Data / About groups, demo-data and clear-all confirmations, privacy card |
-| Notification settings | Choose when Roozyar may speak | Master switch with Android 13 permission flow, task/habit/weekly toggles, quiet hours, time picker, test notification |
+| Notification settings | Choose when Roozkav may speak | Master switch with Android 13 permission flow, task/habit/weekly toggles, quiet hours, time picker, test notification |
 | Appearance | Make it feel like home | Live preview card, theme segmented control, four accent swatches, font-size control, reduce motion, haptics, reset |
 | Backup & restore | Own the data | Gradient hero, record counts, create/copy JSON, open or paste restore, import result |
 | About | Build trust | Gradient logo masthead, product story, feature list, privacy promise, font credit, GitHub link |
@@ -132,7 +132,7 @@ Accent choices (`AccentChoice`) shift the primary family to indigo, lavender, mi
 | State | Where it appears | Treatment |
 |---|---|---|
 | Loading | App start | Local data resolves synchronously; brief background only, no blocking spinner |
-| Empty | Tasks, habits, goals, notes, stats, calendar day | `RoozyaarEmptyState` with contextual icon, explanation and primary action |
+| Empty | Tasks, habits, goals, notes, stats, calendar day | `RoozkavEmptyState` with contextual icon, explanation and primary action |
 | Search empty | Tasks, notes | Query-aware empty state with clear-search action |
 | Full list | All collections | Lazy lists/grids, grouped sections, stable keys |
 | Limited data | Dashboard timeline, recent notes, focus history | “View all” path; never fake filler rows |
