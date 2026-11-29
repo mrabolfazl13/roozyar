@@ -6,13 +6,13 @@
         android:fillColor="@android:color/transparent"
         android:strokeColor="#F7F5F0"
         android:strokeWidth="2.4"
-        android:pathData="M21.5,54 a32.5,32.5 0 1,0 65,0 a32.5,32.5 0 1,0 -65,0" />
+        android:pathData="M22.5,54 a31.5,31.5 0 1,0 63,0 a31.5,31.5 0 1,0 -63,0" />
     <path
         android:fillColor="#F7F5F0"
-        android:pathData="M54,21 L59.7,48.3 L87,54 L59.7,59.7 L54,87 L48.3,59.7 L21,54 L48.3,48.3 Z" />
+        android:pathData="M54,22 L59.7,48.3 L86,54 L59.7,59.7 L54,86 L48.3,59.7 L22,54 L48.3,48.3 Z" />
     <path
         android:fillColor="#D49A43"
-        android:pathData="M54,21 L59.7,48.3 L48.3,48.3 Z" />
+        android:pathData="M54,22 L59.7,48.3 L48.3,48.3 Z" />
     <path
         android:fillColor="#34346B"
         android:pathData="M48.4,54 a5.6,5.6 0 1,0 11.2,0 a5.6,5.6 0 1,0 -11.2,0" />

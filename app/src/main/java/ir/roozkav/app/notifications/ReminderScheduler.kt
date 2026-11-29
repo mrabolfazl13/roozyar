@@ -18,7 +18,7 @@ import ir.roozkav.app.data.AppSettings
 import java.util.Calendar
 
 object ReminderScheduler {
-    const val CHANNEL_ID = "roozyar_daily_reminders"
+    const val CHANNEL_ID = "roozkav_daily_reminders"
     const val ACTION_DAILY = "ir.roozkav.app.action.DAILY_REMINDER"
     const val ACTION_WEEKLY = "ir.roozkav.app.action.WEEKLY_REPORT"
     const val EXTRA_TYPE = "reminder_type"
@@ -131,7 +131,7 @@ object ReminderScheduler {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
+            .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))

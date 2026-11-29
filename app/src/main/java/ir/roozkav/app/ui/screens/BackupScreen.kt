@@ -99,7 +99,7 @@ fun BackupScreen(
     fun buildBackup() {
         pendingJson = vm.exportJson()
         val stamp = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
-        createFile.launch("roozyar-backup-" + stamp + ".json")
+        createFile.launch("roozkav-backup-" + stamp + ".json")
     }
 
     Column(Modifier.fillMaxSize().navigationBarsPadding()) {

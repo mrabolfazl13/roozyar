@@ -43,7 +43,7 @@ data class AppSettings(
 
 class SettingsStore(context: Context) {
     private val prefs: SharedPreferences =
-        context.getSharedPreferences("roozyar_settings", Context.MODE_PRIVATE)
+        context.getSharedPreferences("roozkav_settings", Context.MODE_PRIVATE)
     private val _state = MutableStateFlow(read())
     val state: StateFlow<AppSettings> = _state
 
