@@ -1,7 +1,7 @@
 # وضعیت فعلی روزکاو
 
 آخرین به‌روزرسانی: ۸ آذر ۱۴۰۵ (2026-11-29)
-آخرین Commit کد: `e5cc958` (تا این لحظه)
+Commit ساخت AAB نهایی: `e5cc958` (Release run `46229846353`)
 آخرین وضعیت GitHub Actions: **سبز** — Android CI، Quality Check و Android Release امضاشده.
 
 ## فاز فعلی
