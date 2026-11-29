@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "products": [
+    {
+      "id": "roozkav",
+      "name": "روزکاو",
+      "platforms": ["android"],
+      "channels": ["stable", "beta"],
+      "package_name": "ir.roozkav.app",
+      "distribution": "Cafe Bazaar only"
+    }
+  ]
+}
