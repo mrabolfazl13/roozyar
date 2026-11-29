@@ -11,16 +11,16 @@
 
 ## امضا
 
-- [ ] AAB/APK امضاشدهٔ `ir.roozkav.app` از CI
-- [ ] Secretهای CI: `ROOZYAR_KEYSTORE_BASE64`، `ROOZYAR_KEYSTORE_PASSWORD`، `ROOZYAR_KEY_ALIAS`، `ROOZYAR_KEY_PASSWORD`
-- [ ] تأیید `apksigner verify` روی خروجی CI
+- [x] AAB/APK امضاشدهٔ `ir.roozkav.app` از CI
+- [x] Secretهای CI: `ROOZYAR_KEYSTORE_BASE64`، `ROOZYAR_KEYSTORE_PASSWORD`، `ROOZYAR_KEY_ALIAS`، `ROOZYAR_KEY_PASSWORD`
+- [x] تأیید `apksigner verify` روی خروجی CI
 - [x] Keystore در Git نیست.
 
 ## کیفیت
 
 - [x] Unit Test سبز
 - [x] Lint بدون خطای مسدودکننده
-- [ ] Instrumentation Test
+- [x] Instrumentation Test (۹ آزمون، Emulator API 30)
 - [ ] آزمون UI و اسکرین‌شات ۱۸ صفحه
 - [ ] آزمون دستگاه واقعی برای اعلان و بوت
 - [ ] بازبینی RTL و دسترس‌پذیری صفحه‌به‌صفحه
@@ -32,10 +32,10 @@
 - [x] مقصد فقط صفحه رسمی بازار؛ بدون مجوز نصب و بدون دانلود APK
 - [x] بررسی خودکار در Build دیباگ غیرفعال است
 - [ ] Secret گیت‌هاب: `UPDATE_SIGNING_PRIVATE_KEY_PEM`
-- [ ] GitHub Pages روی شاخه `gh-pages`
+- [x] GitHub Pages روی شاخه `gh-pages`
 - [ ] انتشار اولین مانیفست stable با `version_code` بالاتر از نسخه نصب‌شده
 - [ ] وجود صفحه رسمی `ir.roozkav.app` در بازار
-- [ ] انتشار سیاست حریم خصوصی روی GitHub Pages
+- [x] انتشار سیاست حریم خصوصی روی GitHub Pages
 - [ ] بررسی دستی «تنظیمات → به‌روزرسانی روزکاو» روی دستگاه واقعی
 
 ## بسته انتشار
@@ -45,12 +45,12 @@
 - [ ] اسکرین‌شات‌های نهایی
 - [x] آیکون ۵۱۲×۵۱۲ و سربرگ ۱۴۴۰×۵۷۶
 - [x] متن ردهٔ سنی و توضیح مجوزها
-- [ ] نسخه نهایی AAB از CI
-- [ ] فایل `.bin` بازار برای همان AAB
+- [x] نسخه نهایی AAB از CI
+- [x] فایل `.bin` بازار برای همان AAB
 
 ## حریم خصوصی
 
 - [x] بدون حساب، بدون Analytics و بدون ارسال داده کاربر
 - [x] تنها درخواست شبکه، مانیفست عمومی به‌روزرسانی در Build ریلیز است
 - [x] پشتیبان فقط با انتخاب کاربر
-- [ ] بررسی `allowBackup` و سیاست پشتیبان سیستم
+- [x] بررسی `allowBackup` و سیاست پشتیبان سیستم (غیرفعال)

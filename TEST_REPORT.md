@@ -4,9 +4,9 @@
 
 | Workflow | Run | نتیجه |
 |---|---|---|
-| Android CI | [46112790740](https://github.com/mrabolfazl13/roozyar/actions/runs/46112790740) | ✅ موفق (Unit + Lint + APK + Emulator) |
-| Quality Check | [46112790694](https://github.com/mrabolfazl13/roozyar/actions/runs/46112790694) | ✅ موفق |
-| Android Release | [46075039070](https://github.com/mrabolfazl13/roozyar/actions/runs/46075039070) | ✅ موفق (بدون امضا) |
+| Android CI | [46229515142](https://github.com/mrabolfazl13/roozyar/actions/runs/46229515142) | ✅ موفق (Unit + Lint + APK + Emulator) |
+| Quality Check | [46229515138](https://github.com/mrabolfazl13/roozyar/actions/runs/46229515138) | ✅ موفق |
+| Android Release | [46229846353](https://github.com/mrabolfazl13/roozyar/actions/runs/46229846353) | ✅ موفق (APK/AAB امضاشده + فایل bin بازار) |
 
 ## آزمون واحد
 
@@ -25,23 +25,25 @@
   - ۱ آزمون Compose برای نمایش و اکشن کارت پیشنهاد.
   - ۳ آزمون Compose برای پوشش به‌روزرسانی: دیالوگ اختیاری و «بعداً»، صفحه اجباری بدون «بعداً»، و فراخوانی بازکردن بازار.
 - گزارش: `app/build/reports/androidTests/connected/debug/index.html`
-- زمان اجرای Job: حدود ۲ دقیقه و ۲۶ ثانیه.
+- زمان اجرای Job: حدود ۲ دقیقه و ۳۰ ثانیه.
 
 ## Lint و Build
 
 - `lintDebug` بدون خطای مسدودکننده.
 - `assembleDebug` موفق و APK در Artifact آپلود شد.
-- `assembleRelease` و `bundleRelease` موفق؛ APK و AAB آپلود شدند.
-- در نبود Secretهای امضا، خروجی Release بدون امضا است و گام `apksigner verify` عمداً اجرا نمی‌شود.
+- `assembleRelease` و `bundleRelease` موفق؛ APK و AAB امضاشده آپلود شدند.
+- `apksigner verify` امضای APK را تأیید کرد؛ گواهی Release با SHA-256 `1da6026e17da8d74d378df8aff4d8a2a0cbaf4b7ca2facfccb87f15a592f36c3`.
+- فایل `.bin` بازار با `bundle-signer 0.1.14` از همان AAB ساخته شد (v2 فعال، v3 غیرفعال) و کنار AAB آپلود شد.
+- بدون Secretهای امضا، Workflow همچنان خروجی بدون امضا تولید می‌کند و گام‌های امضا/bin اجرا نمی‌شوند؛ اما Secretها اکنون تنظیم شده‌اند.
 
 ## پوشش‌نداده
 
 - آزمون مهاجرت دیتابیس.
 - آزمون سفر کامل UI و اسکرین‌شات.
 - آزمون دستگاه واقعی برای اعلان‌ها، Doze، بوت و انتقال به بازار.
-- آزمون End-to-End دریافت مانیفست واقعی از GitHub Pages؛ تا انتشار اولین مانیفست ممکن نیست.
+- آزمون End-to-End دریافت مانیفست واقعی از GitHub Pages؛ سیاست حریم خصوصی منتشر شده، اما اولین مانیفست به‌روزرسانی هنوز منتشر نشده است.
 - آزمون عملکرد و Startup.
 
 ## قدم بعدی
 
-تنظیم Secret امضای مانیفست و Pages، انتشار اولین مانیفست، سپس آزمون دستی مسیر «تنظیمات → به‌روزرسانی روزکاو» روی دستگاه واقعی. پس از آن آزمون مهاجرت دیتابیس و سفر کامل ثبت کار.
+افزودن اسکرین‌شات‌ها و ارسال AAB/bin به پیشخان بازار، سپس انتشار اولین مانیفست به‌روزرسانی و آزمون دستی مسیر «تنظیمات → به‌روزرسانی روزکاو» روی دستگاه واقعی. پس از آن آزمون مهاجرت دیتابیس و سفر کامل ثبت کار.
