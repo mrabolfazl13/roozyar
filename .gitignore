@@ -29,3 +29,6 @@ dist/
 *.jks
 *.keystore
 keystore.properties
+
+# Local screenshot rendering workspace
+.screenshots-work/
