@@ -8,6 +8,7 @@ import ir.roozkav.app.data.Goal
 import ir.roozkav.app.data.Habit
 import ir.roozkav.app.data.Milestone
 import ir.roozkav.app.data.Note
+import ir.roozkav.app.data.PersianDate
 import ir.roozkav.app.data.RoozkavRepository
 import ir.roozkav.app.data.SettingsStore
 import ir.roozkav.app.data.Task
@@ -67,7 +68,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun toggleTask(task: Task) {
-        repository.setTaskCompleted(task.id, !task.completed)
+        val nextOccurrenceId = repository.setTaskCompleted(task.id, !task.completed)
         syncTaskReminders()
         if (task.completed) {
             notify("وظیفه به فهرست برگشت", "بازگردانی") {
@@ -76,10 +77,22 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 notify("دوباره انجام‌شده شد")
             }
         } else {
-            notify("آفرین، یک قدم جلو رفت", "بازگردانی") {
-                repository.setTaskCompleted(task.id, false)
-                syncTaskReminders()
-                notify("وظیفه دوباره باز شد")
+            val next = nextOccurrenceId?.let { repository.data.value.task(it) }
+            if (next != null) {
+                notify(
+                    "انجام شد؛ تکرار بعدی برای " + PersianDate.relativeDay(next.dueDate),
+                    "بازگردانی"
+                ) {
+                    repository.setTaskCompleted(task.id, false)
+                    syncTaskReminders()
+                    notify("تکرار بعدی برداشته شد")
+                }
+            } else {
+                notify("آفرین، یک قدم جلو رفت", "بازگردانی") {
+                    repository.setTaskCompleted(task.id, false)
+                    syncTaskReminders()
+                    notify("وظیفه دوباره باز شد")
+                }
             }
         }
     }

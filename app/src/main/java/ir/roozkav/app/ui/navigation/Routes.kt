@@ -7,6 +7,7 @@ object Routes {
     const val HABITS = "habits"
     const val GOALS = "goals"
     const val NOTES = "notes"
+    const val SEARCH = "search"
     const val FOCUS = "focus"
     const val STATS = "stats"
     const val PROFILE = "profile"

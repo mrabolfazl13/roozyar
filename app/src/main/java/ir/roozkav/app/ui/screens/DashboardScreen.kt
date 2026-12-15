@@ -146,6 +146,18 @@ fun DashboardScreen(
                             .clip(CircleShape)
                             .background(palette.card)
                             .border(1.dp, palette.outlineSoft, CircleShape)
+                            .clickable { onNavigate(Routes.SEARCH) },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(RoozkavIcons.Search, "جست‌وجو", tint = palette.inkSecondary, modifier = Modifier.size(19.dp))
+                    }
+                    Spacer(Modifier.width(8.dp))
+                    Box(
+                        Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .background(palette.card)
+                            .border(1.dp, palette.outlineSoft, CircleShape)
                             .clickable { onNavigate(Routes.NOTIFICATIONS) },
                         contentAlignment = Alignment.Center
                     ) {

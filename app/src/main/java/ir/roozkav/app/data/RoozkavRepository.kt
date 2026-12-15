@@ -7,6 +7,7 @@ import android.database.sqlite.SQLiteDatabase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import ir.roozkav.app.domain.RecurrenceRule
 import ir.roozkav.app.widget.WidgetRefresh
 import org.json.JSONArray
 import org.json.JSONObject
@@ -89,14 +90,44 @@ class RoozkavRepository(context: Context) {
         refresh()
     }
 
+    /**
+     * Marks a task done or open.
+     *
+     * Completing a recurring task also creates its next occurrence and returns its id, so the
+     * caller can tell the user when the next one is due. Re-opening the task removes that
+     * untouched occurrence again, which keeps undo symmetric.
+     */
     @Synchronized
-    fun setTaskCompleted(taskId: Long, completed: Boolean) {
+    fun setTaskCompleted(taskId: Long, completed: Boolean): Long? {
         val values = ContentValues().apply {
             put("completed", if (completed) 1 else 0)
             put("completedAt", if (completed) System.currentTimeMillis() else null)
         }
         db.update("tasks", values, "id = ?", arrayOf(taskId.toString()))
+
+        var spawnedId: Long? = null
+        val snapshot = readAll()
+        val task = snapshot.task(taskId)
+        if (task != null) {
+            if (completed && task.recurrence != Recurrence.NONE) {
+                val alreadySpawned = snapshot.tasks.any { it.parentId == taskId && !it.completed }
+                if (!alreadySpawned) {
+                    val next = task.copy(
+                        id = 0L,
+                        dueDate = RecurrenceRule.next(task.dueDate, task.recurrence),
+                        completed = false,
+                        completedAt = null,
+                        createdAt = System.currentTimeMillis(),
+                        parentId = taskId
+                    )
+                    spawnedId = db.insertOrThrow("tasks", null, taskValues(next))
+                }
+            } else if (!completed) {
+                db.delete("tasks", "parentId = ? AND completed = 0", arrayOf(taskId.toString()))
+            }
+        }
         refresh()
+        return spawnedId
     }
 
     @Synchronized
@@ -332,6 +363,8 @@ class RoozkavRepository(context: Context) {
                         put("sortOrder", o.optInt("sortOrder"))
                         put("goalId", if (o.isNull("goalId")) null else o.getLong("goalId"))
                         put("reminderEnabled", o.optInt("reminderEnabled", 0))
+                        put("recurrence", o.optString("recurrence", Recurrence.NONE.key))
+                        put("parentId", if (o.isNull("parentId")) null else o.optLong("parentId"))
                     })
                     imported++
                 }
@@ -458,6 +491,8 @@ class RoozkavRepository(context: Context) {
         put("sortOrder", task.sortOrder)
         put("goalId", task.goalId)
         put("reminderEnabled", if (task.reminderEnabled) 1 else 0)
+        put("recurrence", task.recurrence.key)
+        put("parentId", task.parentId)
     }
 
     private fun habitValues(habit: Habit) = ContentValues().apply {
@@ -506,6 +541,8 @@ class RoozkavRepository(context: Context) {
         put("sortOrder", task.sortOrder)
         put("goalId", task.goalId ?: JSONObject.NULL)
         put("reminderEnabled", if (task.reminderEnabled) 1 else 0)
+        put("recurrence", task.recurrence.key)
+        put("parentId", task.parentId ?: JSONObject.NULL)
     }
 
     private fun habitJson(habit: Habit) = JSONObject().apply {
@@ -575,7 +612,9 @@ class RoozkavRepository(context: Context) {
                     createdAt = c.long("createdAt"),
                     sortOrder = c.int("sortOrder"),
                     goalId = c.nullableLong("goalId"),
-                    reminderEnabled = c.int("reminderEnabled") == 1
+                    reminderEnabled = c.int("reminderEnabled") == 1,
+                    recurrence = Recurrence.from(c.nullableStr("recurrence")),
+                    parentId = c.nullableLong("parentId")
                 )
             )
         }

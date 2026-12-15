@@ -27,7 +27,7 @@ class RoozkavDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAM
 
     companion object {
         const val DATABASE_NAME = "roozkav.db"
-        const val DATABASE_VERSION = 2
+        const val DATABASE_VERSION = 3
 
         /**
          * Forward-only, additive migrations. Every step must be safe to run on a database
@@ -51,6 +51,12 @@ class RoozkavDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAM
                 addColumnIfMissing(db, "tasks", "reminderEnabled", "INTEGER NOT NULL DEFAULT 0")
                 db.execSQL("CREATE INDEX IF NOT EXISTS idx_tasks_reminder ON tasks(reminderEnabled, dueDate)")
                 version = 2
+            }
+            if (version < 3) {
+                addColumnIfMissing(db, "tasks", "recurrence", "TEXT NOT NULL DEFAULT 'none'")
+                addColumnIfMissing(db, "tasks", "parentId", "INTEGER")
+                db.execSQL("CREATE INDEX IF NOT EXISTS idx_tasks_parent ON tasks(parentId)")
+                version = 3
             }
         }
 
@@ -84,7 +90,9 @@ class RoozkavDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_NAM
                     createdAt INTEGER NOT NULL,
                     sortOrder INTEGER NOT NULL DEFAULT 0,
                     goalId INTEGER,
-                    reminderEnabled INTEGER NOT NULL DEFAULT 0
+                    reminderEnabled INTEGER NOT NULL DEFAULT 0,
+                    recurrence TEXT NOT NULL DEFAULT 'none',
+                    parentId INTEGER
                 )
                 """.trimIndent()
             )

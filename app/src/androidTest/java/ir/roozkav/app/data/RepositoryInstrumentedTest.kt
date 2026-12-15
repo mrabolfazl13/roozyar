@@ -126,4 +126,66 @@ class RepositoryInstrumentedTest {
         assertTrue(result.isFailure)
         assertNotNull(repository.data.value.task(task.id))
     }
+
+    @Test
+    fun completingRecurringTaskSpawnsNextOccurrenceAndUndoRemovesIt() {
+        val task = repository.addTask(
+            Task(
+                title = "اجاره خانه",
+                dueDate = 20_000L,
+                dueTime = "09:00",
+                priority = TaskPriority.HIGH,
+                category = TaskCategory.FINANCE,
+                recurrence = Recurrence.MONTHLY,
+                reminderEnabled = true
+            )
+        )
+
+        val nextId = repository.setTaskCompleted(task.id, true)
+        assertNotNull(nextId)
+        val next = repository.data.value.task(nextId!!)
+        assertNotNull(next)
+        assertEquals(task.id, next!!.parentId)
+        assertEquals(Recurrence.MONTHLY, next.recurrence)
+        assertEquals("09:00", next.dueTime)
+        assertEquals(TaskPriority.HIGH, next.priority)
+        assertEquals(TaskCategory.FINANCE, next.category)
+        assertTrue(next.reminderEnabled)
+        assertFalse(next.completed)
+        assertTrue(next.dueDate > 20_000L)
+        assertTrue(repository.data.value.task(task.id)!!.completed)
+
+        // Marking the same task done again must not spawn a second occurrence.
+        assertNull(repository.setTaskCompleted(task.id, true))
+
+        // Undo removes the untouched next occurrence again.
+        repository.setTaskCompleted(task.id, false)
+        assertNull(repository.data.value.task(nextId))
+        assertFalse(repository.data.value.task(task.id)!!.completed)
+    }
+
+    @Test
+    fun plainTaskDoesNotSpawnAnythingWhenCompleted() {
+        val task = repository.addTask(Task(title = "کار ساده"))
+        assertNull(repository.setTaskCompleted(task.id, true))
+        assertEquals(1, repository.data.value.tasks.size)
+    }
+
+    @Test
+    fun backupRoundTripKeepsRecurrenceFields() {
+        val task = repository.addTask(
+            Task(title = "ورزش صبح", dueDate = 20_000L, recurrence = Recurrence.DAILY)
+        )
+        val nextId = repository.setTaskCompleted(task.id, true)!!
+        val json = repository.exportJson()
+
+        repository.clearAll()
+        repository.importJson(json).getOrThrow()
+
+        val restoredParent = repository.data.value.task(task.id)!!
+        val restoredNext = repository.data.value.task(nextId)!!
+        assertEquals(Recurrence.DAILY, restoredParent.recurrence)
+        assertEquals(Recurrence.DAILY, restoredNext.recurrence)
+        assertEquals(task.id, restoredNext.parentId)
+    }
 }

@@ -57,6 +57,13 @@ class DatabaseMigrationTest {
         }
 
         assertTrue(hasColumn(db, "tasks", "reminderEnabled"))
+        assertTrue(hasColumn(db, "tasks", "recurrence"))
+        assertTrue(hasColumn(db, "tasks", "parentId"))
+        db.rawQuery("SELECT recurrence, parentId FROM tasks", null).use { cursor ->
+            assertTrue(cursor.moveToFirst())
+            assertEquals("none", cursor.getString(0))
+            assertTrue(cursor.isNull(1))
+        }
         helper.close()
     }
 

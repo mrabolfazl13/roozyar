@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import ir.roozkav.app.AppViewModel
 import ir.roozkav.app.data.AppData
 import ir.roozkav.app.data.PersianDate
+import ir.roozkav.app.data.Recurrence
 import ir.roozkav.app.data.Task
 import ir.roozkav.app.data.TaskCategory
 import ir.roozkav.app.data.TaskPriority
@@ -78,6 +79,7 @@ fun TaskDetailScreen(
     var goalId by remember(taskId) { mutableStateOf(existing?.goalId) }
     var completed by remember(taskId) { mutableStateOf(existing?.completed ?: false) }
     var reminderEnabled by remember(taskId) { mutableStateOf(existing?.reminderEnabled ?: false) }
+    var recurrence by remember(taskId) { mutableStateOf(existing?.recurrence ?: Recurrence.NONE) }
     val settings by vm.settings.collectAsStateWithLifecycle()
     val notificationsOn = settings.notificationsEnabled
     var showDate by remember { mutableStateOf(false) }
@@ -100,7 +102,8 @@ fun TaskDetailScreen(
             completed = completed,
             goalId = goalId,
             completedAt = if (completed) (existing.completedAt ?: System.currentTimeMillis()) else null,
-            reminderEnabled = reminderEnabled && dueTime != null && !completed
+            reminderEnabled = reminderEnabled && dueTime != null && !completed,
+            recurrence = recurrence
         ) ?: Task(
             title = title.trim(),
             notes = notes.trim(),
@@ -110,7 +113,8 @@ fun TaskDetailScreen(
             category = category,
             goalId = goalId,
             completed = completed,
-            reminderEnabled = reminderEnabled && dueTime != null && !completed
+            reminderEnabled = reminderEnabled && dueTime != null && !completed,
+            recurrence = recurrence
         )
         vm.saveTask(task)
         onBack()
@@ -274,6 +278,33 @@ fun TaskDetailScreen(
                         selected = category == item,
                         onClick = { category = item },
                         leadingIcon = RoozkavIcons.Drag
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(22.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("تکرار", style = MaterialTheme.typography.titleMedium, color = palette.ink, fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.weight(1f))
+                if (recurrence != Recurrence.NONE) {
+                    Text(
+                        "نسخه بعدی خودکار ساخته می‌شود",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.muted
+                    )
+                }
+            }
+            Spacer(Modifier.height(9.dp))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(7.dp),
+                verticalArrangement = Arrangement.spacedBy(7.dp)
+            ) {
+                Recurrence.entries.forEach { item ->
+                    RoozkavChip(
+                        label = item.label,
+                        selected = recurrence == item,
+                        onClick = { recurrence = item },
+                        leadingIcon = if (item == Recurrence.NONE) null else RoozkavIcons.Refresh
                     )
                 }
             }

@@ -49,6 +49,7 @@ import ir.roozkav.app.data.Goal
 import ir.roozkav.app.data.Habit
 import ir.roozkav.app.data.Note
 import ir.roozkav.app.data.PersianDate
+import ir.roozkav.app.data.Recurrence
 import ir.roozkav.app.data.Task
 import ir.roozkav.app.data.TaskPriority
 import ir.roozkav.app.ui.theme.RoozkavTheme
@@ -153,6 +154,16 @@ fun RoozkavTaskItem(
                         Spacer(Modifier.width(2.dp))
                         Text(
                             PersianDate.formatTime(task.dueTime),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.muted
+                        )
+                    }
+                    if (task.recurrence != Recurrence.NONE) {
+                        Text("  ·  ", style = MaterialTheme.typography.labelSmall, color = palette.muted)
+                        Icon(RoozkavIcons.Refresh, null, tint = palette.muted, modifier = Modifier.size(11.dp))
+                        Spacer(Modifier.width(2.dp))
+                        Text(
+                            task.recurrence.shortLabel,
                             style = MaterialTheme.typography.labelSmall,
                             color = palette.muted
                         )

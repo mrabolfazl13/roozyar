@@ -75,6 +75,7 @@ import ir.roozkav.app.ui.screens.NoteEditorScreen
 import ir.roozkav.app.ui.screens.NotesScreen
 import ir.roozkav.app.ui.screens.NotificationSettingsScreen
 import ir.roozkav.app.ui.screens.ProfileScreen
+import ir.roozkav.app.ui.screens.SearchScreen
 import ir.roozkav.app.ui.screens.SettingsScreen
 import ir.roozkav.app.ui.screens.StatsScreen
 import ir.roozkav.app.ui.screens.TaskDetailScreen
@@ -206,6 +207,13 @@ fun RoozkavRoot(
             }
             composable(Routes.NOTES) {
                 NotesScreen(vm, data, onNavigate = ::navigateDetail)
+            }
+            composable(Routes.SEARCH) {
+                SearchScreen(
+                    data = data,
+                    onNavigate = ::navigateDetail,
+                    onBack = { navController.popBackStack() }
+                )
             }
             composable(Routes.FOCUS) {
                 FocusScreen(vm, data, onBack = { navController.popBackStack() })
