@@ -32,3 +32,6 @@ keystore.properties
 
 # Local screenshot rendering workspace
 .screenshots-work/
+
+# Local WorkBuddy workspace data
+.workbuddy-ai/
