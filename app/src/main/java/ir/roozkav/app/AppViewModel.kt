@@ -12,6 +12,7 @@ import ir.roozkav.app.data.RoozkavRepository
 import ir.roozkav.app.data.SettingsStore
 import ir.roozkav.app.data.Task
 import ir.roozkav.app.notifications.ReminderScheduler
+import ir.roozkav.app.notifications.TaskReminderScheduler
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -37,6 +38,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         repository.initialize(seedIfEmpty = firstRun)
         if (firstRun) settingsStore.markSeeded()
         ReminderScheduler.sync(application, settings.value)
+        TaskReminderScheduler.sync(application, settings.value, repository.data.value)
     }
 
     fun notify(text: String, actionLabel: String? = null, action: (() -> Unit)? = null) {
@@ -50,6 +52,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     fun updateSettings(transform: (AppSettings) -> AppSettings) {
         settingsStore.update(transform)
         ReminderScheduler.sync(getApplication(), settings.value)
+        TaskReminderScheduler.sync(getApplication(), settings.value, repository.data.value)
     }
 
     // ---------- Tasks ----------
@@ -58,20 +61,24 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             repository.updateTask(task)
             task
         }
+        syncTaskReminders()
         notify(if (task.id == 0L) "وظیفه تازه ساخته شد" else "تغییرها ذخیره شد")
         return saved
     }
 
     fun toggleTask(task: Task) {
         repository.setTaskCompleted(task.id, !task.completed)
+        syncTaskReminders()
         if (task.completed) {
             notify("وظیفه به فهرست برگشت", "بازگردانی") {
                 repository.setTaskCompleted(task.id, true)
+                syncTaskReminders()
                 notify("دوباره انجام‌شده شد")
             }
         } else {
             notify("آفرین، یک قدم جلو رفت", "بازگردانی") {
                 repository.setTaskCompleted(task.id, false)
+                syncTaskReminders()
                 notify("وظیفه دوباره باز شد")
             }
         }
@@ -79,10 +86,17 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     fun deleteTaskWithUndo(task: Task) {
         repository.deleteTask(task.id)
+        TaskReminderScheduler.cancel(getApplication(), task)
+        syncTaskReminders()
         notify("«" + task.title + "» حذف شد", "بازگردانی") {
             repository.restoreTask(task)
+            syncTaskReminders()
             notify("وظیفه بازگردانده شد")
         }
+    }
+
+    private fun syncTaskReminders() {
+        TaskReminderScheduler.sync(getApplication(), settings.value, repository.data.value)
     }
 
     // ---------- Habits ----------
@@ -172,11 +186,11 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     // ---------- Focus ----------
-    fun recordFocus(minutes: Int, label: String, completed: Boolean = true) {
+    fun recordFocus(minutes: Int, label: String, completed: Boolean = true, startedAt: Long? = null) {
         if (minutes <= 0) return
         repository.addFocusSession(
             FocusSession(
-                startedAt = System.currentTimeMillis() - minutes * 60_000L,
+                startedAt = startedAt ?: (System.currentTimeMillis() - minutes * 60_000L),
                 minutes = minutes,
                 completed = completed,
                 label = label

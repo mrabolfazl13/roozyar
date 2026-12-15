@@ -100,7 +100,12 @@ private val navItems = listOf(
 )
 
 @Composable
-fun RoozkavRoot(vm: AppViewModel, settings: AppSettings) {
+fun RoozkavRoot(
+    vm: AppViewModel,
+    settings: AppSettings,
+    deepLinkTaskId: Long? = null,
+    onDeepLinkConsumed: () -> Unit = {}
+) {
     val data by vm.data.collectAsStateWithLifecycle()
     val message by vm.message.collectAsStateWithLifecycle()
     val updateViewModel: UpdateViewModel = viewModel()
@@ -142,6 +147,13 @@ fun RoozkavRoot(vm: AppViewModel, settings: AppSettings) {
         val current = message ?: return@LaunchedEffect
         delay(3800)
         if (vm.message.value?.id == current.id) vm.dismissMessage()
+    }
+
+    LaunchedEffect(deepLinkTaskId, data.tasks.size) {
+        val target = deepLinkTaskId ?: return@LaunchedEffect
+        if (data.task(target) == null) return@LaunchedEffect
+        navController.navigate(Routes.task(target)) { launchSingleTop = true }
+        onDeepLinkConsumed()
     }
 
     fun navigateTop(route: String) {

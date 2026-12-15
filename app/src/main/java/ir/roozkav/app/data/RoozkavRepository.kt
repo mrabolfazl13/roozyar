@@ -317,6 +317,7 @@ class RoozkavRepository(context: Context) {
                         put("createdAt", o.optLong("createdAt", System.currentTimeMillis()))
                         put("sortOrder", o.optInt("sortOrder"))
                         put("goalId", if (o.isNull("goalId")) null else o.getLong("goalId"))
+                        put("reminderEnabled", o.optInt("reminderEnabled", 0))
                     })
                     imported++
                 }
@@ -442,6 +443,7 @@ class RoozkavRepository(context: Context) {
         put("createdAt", task.createdAt)
         put("sortOrder", task.sortOrder)
         put("goalId", task.goalId)
+        put("reminderEnabled", if (task.reminderEnabled) 1 else 0)
     }
 
     private fun habitValues(habit: Habit) = ContentValues().apply {
@@ -489,6 +491,7 @@ class RoozkavRepository(context: Context) {
         put("createdAt", task.createdAt)
         put("sortOrder", task.sortOrder)
         put("goalId", task.goalId ?: JSONObject.NULL)
+        put("reminderEnabled", if (task.reminderEnabled) 1 else 0)
     }
 
     private fun habitJson(habit: Habit) = JSONObject().apply {
@@ -557,7 +560,8 @@ class RoozkavRepository(context: Context) {
                     completedAt = c.nullableLong("completedAt"),
                     createdAt = c.long("createdAt"),
                     sortOrder = c.int("sortOrder"),
-                    goalId = c.nullableLong("goalId")
+                    goalId = c.nullableLong("goalId"),
+                    reminderEnabled = c.int("reminderEnabled") == 1
                 )
             )
         }

@@ -44,10 +44,15 @@ data class Task(
     val completedAt: Long? = null,
     val createdAt: Long = System.currentTimeMillis(),
     val sortOrder: Int = 0,
-    val goalId: Long? = null
+    val goalId: Long? = null,
+    val reminderEnabled: Boolean = false
 ) {
     val isOverdue: Boolean
         get() = !completed && dueDate < PersianDate.todayEpochDay()
+
+    /** A reminder is only meaningful when the task is still open and has a clock time. */
+    val canRemind: Boolean
+        get() = !completed && dueTime != null
 }
 
 data class Habit(

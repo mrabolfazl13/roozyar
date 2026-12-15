@@ -28,7 +28,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -45,6 +44,9 @@ import androidx.compose.ui.unit.sp
 import ir.roozkav.app.AppViewModel
 import ir.roozkav.app.data.AppData
 import ir.roozkav.app.data.PersianDate
+import ir.roozkav.app.notifications.FocusTimerService
+import ir.roozkav.app.notifications.FocusTimerState
+import ir.roozkav.app.notifications.FocusTimerStore
 import ir.roozkav.app.ui.components.MetricTile
 import ir.roozkav.app.ui.components.RoozkavButton
 import ir.roozkav.app.ui.components.RoozkavButtonVariant
@@ -56,12 +58,12 @@ import ir.roozkav.app.ui.components.RoozkavProgressRing
 import ir.roozkav.app.ui.components.RoozkavTopBar
 import ir.roozkav.app.ui.theme.LocalHaptics
 import ir.roozkav.app.ui.theme.RoozkavTheme
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import android.view.HapticFeedbackConstants
 import kotlinx.coroutines.delay
 import java.time.Instant
 import java.time.ZoneId
-import kotlin.math.ceil
 
 private val focusLabels = listOf("کار عمیق", "مطالعه", "نوشتن", "مرور")
 private val presets = listOf(15, 25, 50)
@@ -82,13 +84,14 @@ fun FocusScreen(
         if (hapticsOn) view.performHapticFeedback(kind)
     }
     val today = PersianDate.todayEpochDay()
-    var durationMin by remember { mutableIntStateOf(25) }
-    var remaining by remember { mutableIntStateOf(25 * 60) }
-    var running by remember { mutableStateOf(false) }
-    var endAt by remember { mutableLongStateOf(0L) }
-    var label by remember { mutableStateOf(focusLabels.first()) }
+    val context = LocalContext.current
+    var timer by remember { mutableStateOf(FocusTimerStore.load(context)) }
+    var durationMin by remember { mutableIntStateOf(timer.durationMin) }
+    var label by remember { mutableStateOf(timer.label) }
     var showComplete by remember { mutableStateOf(false) }
     var justCompleted by remember { mutableStateOf(false) }
+    var remaining by remember { mutableIntStateOf(timer.remainingSeconds) }
+    val running = timer.running
     val totalSeconds = durationMin * 60
     val progress = if (totalSeconds == 0) 0f else 1f - (remaining.toFloat() / totalSeconds)
     val todaySessions = data.focusSessions.filter { focusDay(it.startedAt) == today && it.completed }
@@ -97,39 +100,91 @@ fun FocusScreen(
         it.completed && focusDay(it.startedAt) >= today - 6
     }.sumOf { it.minutes }
 
-    LaunchedEffect(running) {
-        while (running && remaining > 0) {
-            delay(250)
-            remaining = ceil((endAt - System.currentTimeMillis()) / 1000.0).toInt().coerceAtLeast(0)
-        }
-        if (running && remaining <= 0) {
-            running = false
-            vm.recordFocus(durationMin, label, completed = true)
-            justCompleted = true
-            showComplete = true
-            haptic(HapticFeedbackConstants.LONG_PRESS)
-            remaining = durationMin * 60
+    // Re-attaching, timing out, and reporting all funnel through here so a session is
+    // recorded exactly once even if the screen was gone while the timer finished.
+    fun completeSession(state: FocusTimerState) {
+        vm.recordFocus(
+            minutes = state.durationMin,
+            label = state.label,
+            completed = true,
+            startedAt = state.sessionStartAt.takeIf { it > 0L }
+        )
+        FocusTimerStore.clear(context)
+        FocusTimerService.stop(context)
+        timer = FocusTimerStore.state.value
+        remaining = state.durationMin * 60
+        durationMin = state.durationMin
+        justCompleted = true
+        showComplete = true
+        haptic(HapticFeedbackConstants.LONG_PRESS)
+    }
+
+    LaunchedEffect(timer.running, timer.endAt) {
+        if (!timer.running) return@LaunchedEffect
+        while (true) {
+            val state = FocusTimerStore.state.value
+            if (!state.running) break
+            remaining = state.remainingSeconds
+            if (remaining <= 0) {
+                completeSession(state)
+                break
+            }
+            delay(500)
         }
     }
 
     fun startPause() {
-        if (running) {
-            running = false
-            remaining = ceil((endAt - System.currentTimeMillis()) / 1000.0).toInt().coerceAtLeast(0)
+        if (timer.running) {
+            val paused = timer.copy(
+                running = false,
+                remainingMs = timer.endAt - System.currentTimeMillis()
+            ).let { if (it.remainingMs < 0) it.copy(remainingMs = 0L) else it }
+            FocusTimerStore.save(context, paused)
+            FocusTimerService.stop(context)
+            timer = paused
+            remaining = paused.remainingSeconds
             haptic(HapticFeedbackConstants.CLOCK_TICK)
         } else {
             if (remaining <= 0) remaining = totalSeconds
-            endAt = System.currentTimeMillis() + remaining * 1000L
-            running = true
+            val now = System.currentTimeMillis()
+            val started = timer.copy(
+                active = true,
+                running = true,
+                durationMin = durationMin,
+                label = label,
+                endAt = now + remaining * 1000L,
+                remainingMs = remaining * 1000L,
+                sessionStartAt = timer.sessionStartAt.takeIf { it > 0L && timer.active }
+                    ?: (now - (totalSeconds - remaining) * 1000L)
+            )
+            FocusTimerStore.save(context, started)
+            FocusTimerService.start(context)
+            timer = started
             haptic()
         }
     }
 
     fun reset(minutes: Int) {
-        running = false
+        val cleared = FocusTimerState(durationMin = minutes, label = label, remainingMs = minutes * 60_000L)
+        FocusTimerStore.save(context, cleared)
+        FocusTimerService.stop(context)
+        timer = cleared
         durationMin = minutes
         remaining = minutes * 60
         justCompleted = false
+    }
+
+    // Re-attach to a timer that kept running while the screen was gone.
+    LaunchedEffect(Unit) {
+        val restored = FocusTimerStore.refresh(context)
+        timer = restored
+        durationMin = restored.durationMin
+        label = restored.label
+        remaining = restored.remainingSeconds
+        // The timer may have finished while the process was dead: record it instead of losing it.
+        if (restored.active && restored.endAt > 0L && restored.remainingSeconds <= 0) {
+            completeSession(restored)
+        }
     }
 
     Column(Modifier.fillMaxSize().navigationBarsPadding()) {

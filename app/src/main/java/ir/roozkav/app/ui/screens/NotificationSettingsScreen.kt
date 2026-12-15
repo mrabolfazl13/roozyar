@@ -1,8 +1,12 @@
 package ir.roozkav.app.ui.screens
 
 import android.Manifest
+import android.app.AlarmManager
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -41,6 +45,7 @@ import ir.roozkav.app.AppViewModel
 import ir.roozkav.app.data.AppSettings
 import ir.roozkav.app.data.PersianDate
 import ir.roozkav.app.notifications.ReminderScheduler
+import ir.roozkav.app.notifications.TaskReminderScheduler
 import ir.roozkav.app.ui.components.RoozkavButton
 import ir.roozkav.app.ui.components.RoozkavButtonVariant
 import ir.roozkav.app.ui.components.RoozkavCard
@@ -76,6 +81,22 @@ fun NotificationSettingsScreen(
             permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         } else {
             vm.updateSettings { it.copy(notificationsEnabled = enabled) }
+        }
+    }
+
+    /** Turning exact task reminders on may require the user to grant the alarm permission. */
+    fun enableTaskReminders(enabled: Boolean) {
+        vm.updateSettings { it.copy(taskReminders = enabled) }
+        if (!enabled) return
+        val manager = context.getSystemService(android.content.Context.ALARM_SERVICE) as AlarmManager
+        if (!TaskReminderScheduler.canScheduleExact(manager) && Build.VERSION.SDK_INT >= 31) {
+            runCatching {
+                context.startActivity(
+                    Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM).apply {
+                        data = Uri.parse("package:" + context.packageName)
+                    }
+                )
+            }
         }
     }
 
@@ -179,6 +200,16 @@ fun NotificationSettingsScreen(
                     onCheckedChange = { vm.updateSettings { s -> s.copy(habitReminders = it) } },
                     icon = RoozkavIcons.Leaf,
                     iconTint = palette.mint,
+                    enabled = settings.notificationsEnabled
+                )
+                NotificationDivider()
+                RoozkavToggleRow(
+                    title = "یادآور دقیق کارها",
+                    subtitle = "برای هر کارِ دارای ساعت، یک اعلان در همان ساعت",
+                    checked = settings.taskReminders,
+                    onCheckedChange = { enableTaskReminders(it) },
+                    icon = RoozkavIcons.Clock,
+                    iconTint = palette.amber,
                     enabled = settings.notificationsEnabled
                 )
                 NotificationDivider()

@@ -76,6 +76,8 @@ fun TaskDetailScreen(
     var category by remember(taskId) { mutableStateOf(existing?.category ?: TaskCategory.PERSONAL) }
     var goalId by remember(taskId) { mutableStateOf(existing?.goalId) }
     var completed by remember(taskId) { mutableStateOf(existing?.completed ?: false) }
+    var reminderEnabled by remember(taskId) { mutableStateOf(existing?.reminderEnabled ?: false) }
+    val notificationsOn = vm.settings.value.notificationsEnabled
     var showDate by remember { mutableStateOf(false) }
     var showTime by remember { mutableStateOf(false) }
     var showDelete by remember { mutableStateOf(false) }
@@ -95,7 +97,8 @@ fun TaskDetailScreen(
             category = category,
             completed = completed,
             goalId = goalId,
-            completedAt = if (completed) (existing.completedAt ?: System.currentTimeMillis()) else null
+            completedAt = if (completed) (existing.completedAt ?: System.currentTimeMillis()) else null,
+            reminderEnabled = reminderEnabled && dueTime != null && !completed
         ) ?: Task(
             title = title.trim(),
             notes = notes.trim(),
@@ -104,7 +107,8 @@ fun TaskDetailScreen(
             priority = priority,
             category = category,
             goalId = goalId,
-            completed = completed
+            completed = completed,
+            reminderEnabled = reminderEnabled && dueTime != null && !completed
         )
         vm.saveTask(task)
         onBack()
@@ -202,7 +206,7 @@ fun TaskDetailScreen(
                         Row(
                             Modifier
                                 .clip(RoundedCornerShape(10.dp))
-                                .clickable { dueTime = null }
+                                .clickable { dueTime = null; reminderEnabled = false }
                                 .padding(horizontal = 8.dp, vertical = 4.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -211,6 +215,27 @@ fun TaskDetailScreen(
                             Text("پاک کردن ساعت", style = MaterialTheme.typography.labelSmall, color = palette.muted)
                         }
                     }
+                }
+            }
+
+            if (dueTime != null) {
+                Spacer(Modifier.height(12.dp))
+                RoozkavCard(contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
+                    RoozkavToggleRow(
+                        title = "یادآور دقیق",
+                        subtitle = if (!notificationsOn) {
+                            "برای فعال‌کردن، یادآورها را در تنظیمات روشن کن"
+                        } else if (reminderEnabled) {
+                            "ساعت " + PersianDate.formatTime(dueTime) + " اعلان می‌گیری"
+                        } else {
+                            "در ساعت تعیین‌شده یک اعلان بگیر"
+                        },
+                        checked = reminderEnabled && notificationsOn,
+                        onCheckedChange = { reminderEnabled = it },
+                        icon = RoozkavIcons.Bell,
+                        iconTint = if (reminderEnabled) palette.amber else palette.muted,
+                        enabled = notificationsOn
+                    )
                 }
             }
 

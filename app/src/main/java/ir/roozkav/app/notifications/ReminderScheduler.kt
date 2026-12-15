@@ -173,4 +173,26 @@ object ReminderScheduler {
             notificationId = 4103
         )
     }
+
+    fun showTask(context: Context, taskId: Long, title: String, dueTime: String?) {
+        TaskReminderScheduler.ensureChannel(context)
+        if (!hasNotificationPermission(context)) return
+        val notification = NotificationCompat.Builder(context, TaskReminderScheduler.CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(title.ifBlank { "یک کار از امروز" })
+            .setContentText(TaskReminderScheduler.bodyFor(dueTime))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(TaskReminderScheduler.bodyFor(dueTime)))
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setAutoCancel(true)
+            .setContentIntent(TaskReminderScheduler.openTaskIntent(context, taskId))
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .build()
+        NotificationManagerCompat.from(context).notify(taskNotificationId(taskId), notification)
+    }
+
+    fun taskNotificationId(taskId: Long): Int = 72_000 + (taskId % 1_000).toInt()
+
+    fun hasNotificationPermission(context: Context): Boolean =
+        Build.VERSION.SDK_INT < 33 ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 }
