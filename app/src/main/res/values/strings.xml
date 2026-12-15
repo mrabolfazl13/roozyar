@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">روزکاو</string>
+    <string name="widget_today_label">امروز من</string>
+    <string name="widget_today_description">کارهای امروز، تمرکز و زنجیره عادت‌ها روی صفحه اصلی</string>
 </resources>

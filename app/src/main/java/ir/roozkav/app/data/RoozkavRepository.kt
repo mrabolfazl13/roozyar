@@ -7,11 +7,13 @@ import android.database.sqlite.SQLiteDatabase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import ir.roozkav.app.widget.WidgetRefresh
 import org.json.JSONArray
 import org.json.JSONObject
 
 class RoozkavRepository(context: Context) {
-    private val helper = RoozkavDatabase(context.applicationContext)
+    private val appContext = context.applicationContext
+    private val helper = RoozkavDatabase(appContext)
     private val _data = MutableStateFlow(AppData())
     val data: StateFlow<AppData> = _data.asStateFlow()
 
@@ -49,16 +51,28 @@ class RoozkavRepository(context: Context) {
 
     @Synchronized
     fun refresh() {
-        _data.value = AppData(
-            tasks = readTasks(),
-            habits = readHabits(),
-            habitLogs = readHabitLogs(),
-            goals = readGoals(),
-            milestones = readMilestones(),
-            notes = readNotes(),
-            focusSessions = readFocusSessions()
-        )
+        _data.value = readAll()
+        // Every write path funnels through refresh(), so this is the one place the
+        // home-screen widget needs to hear about. Debounced inside WidgetRefresh.
+        WidgetRefresh.request(appContext)
     }
+
+    /**
+     * Fresh read straight from SQLite without touching shared state or notifying anyone.
+     * Used by the widget, which must not trigger another refresh cycle from inside a refresh.
+     */
+    @Synchronized
+    fun readSnapshot(): AppData = readAll()
+
+    private fun readAll(): AppData = AppData(
+        tasks = readTasks(),
+        habits = readHabits(),
+        habitLogs = readHabitLogs(),
+        goals = readGoals(),
+        milestones = readMilestones(),
+        notes = readNotes(),
+        focusSessions = readFocusSessions()
+    )
 
     // ---------- Tasks ----------
     @Synchronized
