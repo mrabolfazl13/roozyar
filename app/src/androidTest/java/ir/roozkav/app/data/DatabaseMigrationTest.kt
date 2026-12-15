@@ -51,7 +51,7 @@ class DatabaseMigrationTest {
             assertEquals("عادت قدیمی", cursor.getString(0))
         }
 
-        db.rawQuery("SELECT name FROM notes", null).use { cursor ->
+        db.rawQuery("SELECT title FROM notes", null).use { cursor ->
             assertTrue(cursor.moveToFirst())
             assertEquals("یادداشت قدیمی", cursor.getString(0))
         }
