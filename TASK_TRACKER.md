@@ -17,7 +17,7 @@
 | CAL-01 | آزمون تقویم شمسی | DONE | ۸ آزمون سبز، شامل رفت‌وبرگشت یک سال | `PersianDateTest` |
 | CAL-02 | اصلاح سال کبیسه | DONE | `isLeapYear(1399)=true` و `isLeapYear(1400)=false` | CI سبز |
 | DB-01 | آزمون CRUD دیتابیس | DONE | آزمون Instrumentation برای هفت جدول | ۵ آزمون سبز، Run 46075757994 |
-| DB-02 | سیاست مهاجرت | DONE | تست ارتقا از نسخه ۱ به ۲ روی فایل v1 واقعی | `DatabaseMigrationTest`، ۴ آزمون سبز |
+| DB-02 | سیاست مهاجرت | DONE | تست ارتقا از نسخه ۱ به ۳ روی فایل v1 واقعی | `DatabaseMigrationTest`، ۴ آزمون سبز |
 | DB-03 | یادآور دقیق کار | DONE | آلارم دقیق، احترام به ساعات سکوت، باززمان‌بندی پس از بوت | `TaskReminderScheduler` + ۸ آزمون `ReminderTimesTest` |
 | FB-01 | تمرکز پایدار | DONE | زنده‌ماندن تایمر پس از خروج از صفحه و ثبت یک‌بار جلسه | `FocusTimerStore` + `FocusTimerService` |
 | BLD-01 | R8 و shrinkResources | DONE | APK ریلیز امضاشده و کوچک‌تر | ۱.۷ مگابایت، Run `49605831075` |
@@ -33,8 +33,8 @@
 | DAY-01 | Daily Briefing | TODO | خلاصه صبحگاهی از داده امروز | — |
 | DAY-02 | Daily/Weekly Review | TODO | ثبت بازبینی و نمایش روند | — |
 | DAY-03 | Mood Journal | TODO | ثبت حال‌وهوا و نمودار هفتگی | — |
-| SRCH-01 | جست‌وجوی سراسری | DONE | نتیجه از چهار نوع موجودیت با هایلایت | `GlobalSearch` + `SearchScreen` + ۱۴ آزمون واحد |
-| REC-01 | کارهای تکرارشونده | DONE | زایش نسخه بعدی هنگام انجام و حذف آن با بازگردانی | `RecurrenceRule` + ۷ آزمون واحد و ۳ آزمون Instrumentation |
+| SRCH-01 | جست‌وجوی سراسری | DONE | نتیجه از چهار نوع موجودیت با هایلایت | `GlobalSearch` + `SearchScreen` + ۱۴ آزمون واحد، Run `49638682569` |
+| REC-01 | کارهای تکرارشونده | DONE | زایش نسخه بعدی هنگام انجام و حذف آن با بازگردانی | `RecurrenceRule` + ۷ آزمون واحد و ۳ آزمون Instrumentation، Run `49638682569` |
 | REP-01 | گزارش ماهانه | TODO | محاسبه از جلسات و وظایف واقعی | — |
-| WID-01 | ویجت Glance | DONE | ویجت امروز با به‌روزرسانی واقعی و تیک‌زدن از صفحه اصلی | `TodayWidget` + ۹ آزمون `TodaySnapshotTest` |
+| WID-01 | ویجت Glance | DONE | ویجت امروز با به‌روزرسانی واقعی و تیک‌زدن از صفحه اصلی | `TodayWidget` + ۹ آزمون `TodaySnapshotTest`، Run `49628178538` |
 | REL-01 | بسته انتشار کافه‌بازار | TODO | آیکون، اسکرین‌شات، توضیحات، سیاست حریم خصوصی | — |
