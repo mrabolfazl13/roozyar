@@ -1,6 +1,7 @@
 package ir.roozkav.app.notifications
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -174,6 +175,7 @@ object ReminderScheduler {
         )
     }
 
+    @SuppressLint("MissingPermission")
     fun showTask(context: Context, taskId: Long, title: String, dueTime: String?) {
         TaskReminderScheduler.ensureChannel(context)
         if (!hasNotificationPermission(context)) return
