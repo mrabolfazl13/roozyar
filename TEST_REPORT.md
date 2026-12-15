@@ -5,7 +5,7 @@
 | Workflow | Run | نتیجه |
 |---|---|---|
 | Android CI | [49638682569](https://github.com/mrabolfazl13/roozyar/actions/runs/49638682569) | ✅ موفق (Unit + Lint + APK + Emulator API 30) |
-| Android Release | [49640436120](https://github.com/mrabolfazl13/roozyar/actions/runs/49640436120) | ✅ موفق (APK ۱٬۹۵۰٬۳۱۶ بایت و AAB ۵٬۱۱۱٬۷۰۷ بایت امضاشده + فایل bin بازار) |
+| Android Release | [49654626205](https://github.com/mrabolfazl13/roozyar/actions/runs/49654626205) | ✅ موفق (APK ۲٬۱۷۷٬۰۱۹ بایت، AAB ۵٬۰۵۷٬۷۸۱ بایت و bin ۹۲۹٬۴۷۶ بایت امضاشده + فایل bin بازار) |
 
 ## آزمون واحد
 
