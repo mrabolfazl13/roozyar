@@ -29,6 +29,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -77,7 +78,8 @@ fun TaskDetailScreen(
     var goalId by remember(taskId) { mutableStateOf(existing?.goalId) }
     var completed by remember(taskId) { mutableStateOf(existing?.completed ?: false) }
     var reminderEnabled by remember(taskId) { mutableStateOf(existing?.reminderEnabled ?: false) }
-    val notificationsOn = vm.settings.value.notificationsEnabled
+    val settings by vm.settings.collectAsStateWithLifecycle()
+    val notificationsOn = settings.notificationsEnabled
     var showDate by remember { mutableStateOf(false) }
     var showTime by remember { mutableStateOf(false) }
     var showDelete by remember { mutableStateOf(false) }
