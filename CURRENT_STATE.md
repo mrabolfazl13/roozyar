@@ -2,7 +2,7 @@
 
 آخرین به‌روزرسانی: ۲۴ آذر ۱۴۰۵ (2026-12-15)
 نسخه جاری: **۱.۱.۰** (versionCode 2)
-آخرین وضعیت GitHub Actions: **سبز** — Android CI (Run `49605024432`) و Android Release امضاشده (Run `49605831075`).
+آخرین وضعیت GitHub Actions: **سبز** — Android CI (Run `49627304574`) و Android Release امضاشده (Run `49628178538`).
 
 ## فاز فعلی
 
