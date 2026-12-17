@@ -91,7 +91,7 @@ Build و تست Buildمحور فقط در GitHub Actions اجرا می‌شون�
 - **Android Release**: APK و AAB — [Workflow](https://github.com/mrabolfazl13/roozyar/actions/workflows/android-release.yml)
 - **Publish signed update manifest**: امضا و انتشار مانیفست روی GitHub Pages — [Workflow](https://github.com/mrabolfazl13/roozyar/actions/workflows/publish-update.yml)
 
-خروجی‌ها در بخش Artifacts همان اجرا قابل دانلود هستند. برای امضای Release در CI باید این Secretها تنظیم شوند:
+نسخه ۱.۲.۰ روی [GitHub Releases](https://github.com/mrabolfazl13/roozyar/releases/tag/v1.2.0) منتشر شده و APK، AAB و فایل `.bin` کافه‌بازار برای دانلود کاربران موجود است. خروجی‌های هر اجرا هم در بخش Artifacts همان اجرا قابل دانلوداند. برای امضای Release در CI باید این Secretها تنظیم شوند:
 
 `ROOZYAR_KEYSTORE_BASE64` · `ROOZYAR_KEYSTORE_PASSWORD` · `ROOZYAR_KEY_ALIAS` · `ROOZYAR_KEY_PASSWORD`
 

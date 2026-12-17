@@ -2,7 +2,7 @@
 
 آخرین به‌روزرسانی: ۲۴ آذر ۱۴۰۵ (2026-12-15)
 نسخه جاری: **۱.۲.۰** (versionCode 3)
-آخرین وضعیت GitHub Actions: **سبز** — Android CI (Run `49638682569`) و Android Release امضاشده (Run `49654626205`) برای نسخه ۱.۲.۰.
+آخرین وضعیت GitHub Actions: **سبز** — Android CI (Run `49638682569`) و Android Release امضاشده (Run `49654626205`) برای نسخه ۱.۲.۰. نسخه ۱.۲.۰ با فایلهای APK، AAB و bin کافهبازار روی [GitHub Releases](https://github.com/mrabolfazl13/roozyar/releases/tag/v1.2.0) منتشر شد.
 
 ## فاز فعلی
 
